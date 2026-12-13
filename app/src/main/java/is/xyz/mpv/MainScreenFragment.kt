@@ -12,6 +12,7 @@ import android.os.Bundle
 import android.preference.PreferenceManager
 import android.util.Log
 import android.view.View
+import android.widget.ArrayAdapter
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
@@ -120,7 +121,41 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             binding.settingsBtn.setOnLongClickListener { showDebugMenu(); true }
         }
 
+        binding.recentList.setOnItemClickListener { _, _, pos, _ ->
+            recent.getOrNull(pos)?.let { playFile(it.path) }
+        }
+        binding.recentList.setOnItemLongClickListener { _, _, pos, _ ->
+            val entry = recent.getOrNull(pos) ?: return@setOnItemLongClickListener true
+            AlertDialog.Builder(requireContext())
+                .setTitle(entry.name)
+                .setItems(arrayOf(getString(R.string.recent_remove))) { _, _ ->
+                    RecentVideos.remove(requireContext(), entry.path)
+                    refreshRecent()
+                }
+                .show()
+            true
+        }
+        refreshRecent()
+
         onConfigurationChanged(view.resources.configuration)
+    }
+
+    private var recent: List<RecentVideos.Entry> = emptyList()
+
+    private fun refreshRecent() {
+        recent = RecentVideos.load(requireContext())
+        binding.recentList.adapter = ArrayAdapter(
+            requireContext(), R.layout.recent_item, android.R.id.text1, recent.map { it.name }
+        )
+        updateTopVisibility(resources.configuration)
+    }
+
+    private fun updateTopVisibility(config: Configuration) {
+        val hasRecent = recent.isNotEmpty()
+        binding.recentBox.isVisible = hasRecent
+        // phone screens are too small to show the action buttons alongside the logo
+        binding.logo.isVisible = !hasRecent &&
+                (Utils.isXLargeTablet(requireContext()) || config.orientation != Configuration.ORIENTATION_LANDSCAPE)
     }
 
     private fun showDebugMenu() {
@@ -130,7 +165,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             setItems(DEBUG_ACTIVITIES) { dialog, idx ->
                 dialog.dismiss()
                 val intent = Intent(Intent.ACTION_MAIN)
-                intent.setClassName(context, "${context.packageName}.${DEBUG_ACTIVITIES[idx]}")
+                intent.setClassName(context, "is.xyz.mpv.${DEBUG_ACTIVITIES[idx]}")
                 startActivity(intent)
             }
             create().show()
@@ -139,14 +174,12 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 
     override fun onConfigurationChanged(newConfig: Configuration) {
         super.onConfigurationChanged(newConfig)
-        // phone screens are too small to show the action buttons alongside the logo
-        if (!Utils.isXLargeTablet(requireContext())) {
-            binding.logo.isVisible = newConfig.orientation != Configuration.ORIENTATION_LANDSCAPE
-        }
+        updateTopVisibility(newConfig)
     }
 
     override fun onResume() {
         super.onResume()
+        refreshRecent()
         if (firstRun) {
             restoreChoice()
         } else if (returningFromPlayer) {
@@ -208,6 +241,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     }
 
     private fun playFile(filepath: String) {
+        RecentVideos.add(requireContext(), filepath)
         val i: Intent
         if (filepath.startsWith("content://")) {
             i = Intent(Intent.ACTION_VIEW, Uri.parse(filepath))
