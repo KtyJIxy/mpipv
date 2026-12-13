@@ -4,6 +4,12 @@
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
     <string name="mpv_activity" translatable="false">PlusPlayMPV</string>
+    <string name="audio_only_toggle">Audio only</string>
+    <string name="audio_only_on">Audio only: video off</string>
+    <string name="audio_only_off">Video on</string>
+    <string name="pip_size_action">PiP size</string>
+    <string name="pref_pip_size_title">Picture-in-picture size</string>
+    <string name="pref_pip_size_summary">Normal follows the video shape. Wide asks Android for the widest, largest window it allows. Can also be switched with a button inside the PiP window.</string>
     <string name="recent_title">Recent</string>
     <string name="recent_remove">Remove from recent</string>
     <string name="label_share_intent">Play in mpv</string>

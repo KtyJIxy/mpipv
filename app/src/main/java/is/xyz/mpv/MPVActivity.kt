@@ -200,6 +200,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             cycleSpeedBtn.setOnClickListener { cycleSpeed() }
             topLockBtn.setOnClickListener { lockUI() }
             topPiPBtn.setOnClickListener { goIntoPiP() }
+            topAudioOnlyBtn.setOnClickListener { toggleAudioOnly() }
             topMenuBtn.setOnClickListener { openTopMenu() }
             unlockBtn.setOnClickListener { unlockUI() }
             playbackDurationTxt.setOnClickListener {
@@ -253,6 +254,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        instance = this
 
         // Do these here and not in MainActivity because mpv can be launched from a file browser
         Utils.copyAssets(this)
@@ -344,6 +346,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun onDestroy() {
         Log.v(TAG, "Exiting.")
+        if (instance === this)
+            instance = null
 
         // Suppress any further callbacks
         activityIsForeground = false
@@ -1327,6 +1331,26 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
     }
 
+    private var audioOnlyMode = false
+
+    private fun toggleAudioOnly() {
+        audioOnlyMode = !audioOnlyMode
+        MPVLib.setPropertyString("vid", if (audioOnlyMode) "no" else "auto")
+        Toast.makeText(
+            this,
+            if (audioOnlyMode) R.string.audio_only_on else R.string.audio_only_off,
+            Toast.LENGTH_SHORT
+        ).show()
+    }
+
+    /** Switch between the normal and the wide PiP window (called from the PiP action). */
+    fun togglePiPSize() {
+        val prefs = getDefaultSharedPreferences(this)
+        val wide = prefs.getString("pip_size", "normal") == "wide"
+        prefs.edit().putString("pip_size", if (wide) "normal" else "wide").apply()
+        updatePiPParams()
+    }
+
     private fun goIntoPiP() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N)
             return
@@ -1823,9 +1847,17 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         } else {
             actions.add(playPauseAction)
         }
+        // extra button to switch between the normal and the wide window, if there is room for it
+        if (actions.size < maxNumPictureInPictureActions) {
+            actions.add(makeRemoteAction(
+                R.drawable.ic_picture_in_picture_24dp, R.string.pip_size_action, "PIP_SIZE"
+            ))
+        }
 
+        val wide = getDefaultSharedPreferences(this)
+            .getString("pip_size", "normal") == "wide"
         val params = with(PictureInPictureParams.Builder()) {
-            val aspect = player.getVideoAspect() ?: 0.0
+            val aspect = if (wide) PIP_WIDE_ASPECT else (player.getVideoAspect() ?: 0.0)
             setAspectRatio(Rational(aspect.times(10000).toInt(), 10000))
             setActions(actions)
         }
@@ -2137,6 +2169,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     companion object {
         private const val TAG = "mpv"
+        // widest aspect ratio Android accepts for PiP is 2.39:1; wider ratio = larger window
+        private const val PIP_WIDE_ASPECT = 2.38
+        @Volatile
+        var instance: MPVActivity? = null
         // how long should controls be displayed on screen (ms)
         private const val CONTROLS_DISPLAY_TIMEOUT = 1500L
         // how long controls fade to disappear (ms)

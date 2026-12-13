@@ -30,6 +30,14 @@
         <item>audio-only</item>
         <item>always</item>
     </string-array>
+    <string-array name="pip_size_entries">
+        <item>Normal (video shape)</item>
+        <item>Wide (largest)</item>
+    </string-array>
+    <string-array name="pip_size_values" translatable="false">
+        <item>normal</item>
+        <item>wide</item>
+    </string-array>
     <string-array name="auto_rotation_entries">
         <item>Automatic</item>
         <item>Default landscape</item>

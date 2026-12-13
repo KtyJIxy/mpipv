@@ -10,6 +10,15 @@
         android:entryValues="@array/auto_rotation_values"
         android:title="@string/pref_auto_rotation_title" />
 
+    <ListPreference
+        android:defaultValue="normal"
+        app:iconSpaceReserved="false"
+        android:key="pip_size"
+        android:summary="@string/pref_pip_size_summary"
+        android:entries="@array/pip_size_entries"
+        android:entryValues="@array/pip_size_values"
+        android:title="@string/pref_pip_size_title" />
+
     <SwitchPreferenceCompat
         app:iconSpaceReserved="false"
         android:defaultValue="false"
