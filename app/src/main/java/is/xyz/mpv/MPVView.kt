@@ -192,6 +192,7 @@ internal class MPVView(context: Context, attrs: AttributeSet) : BaseMPVView(cont
             Property("hwdec-current"),
             Property("mute", MPV_FORMAT_FLAG),
             Property("current-tracks/audio/selected"),
+            Property("current-tracks/sub/selected"),
             Property("sub-text", MPV_FORMAT_STRING)
         )
 

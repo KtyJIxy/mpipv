@@ -133,6 +133,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         override fun run() {
             binding.topControls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION)
+            binding.centerControls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION)
             binding.controls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION).setListener(listener)
         }
     }
@@ -193,15 +194,19 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         with (binding) {
             prevBtn.setOnClickListener { playlistPrev() }
             nextBtn.setOnClickListener { playlistNext() }
-            cycleAudioBtn.setOnClickListener { cycleAudio() }
-            cycleSubsBtn.setOnClickListener { cycleSub() }
+            cycleAudioBtn.setOnClickListener { pickAudio() }
+            cycleSubsBtn.setOnClickListener { pickSub() }
+            cycleFitBtn.setOnClickListener { pickFit() }
+            cycleFitBtn.setOnLongClickListener { cycleFit(); true }
+            seekBackBtn.setOnClickListener { MPVLib.command(arrayOf("seek", "-10", "relative")) }
+            seekFwdBtn.setOnClickListener { MPVLib.command(arrayOf("seek", "10", "relative")) }
+            centerPlayBtn.setOnClickListener { player.cyclePause() }
             playBtn.setOnClickListener { player.cyclePause() }
             cycleDecoderBtn.setOnClickListener { player.cycleHwdec() }
-            cycleSpeedBtn.setOnClickListener { cycleSpeed() }
+            cycleSpeedBtn.setOnClickListener { pickSpeed() }
             topLockBtn.setOnClickListener { lockUI() }
             topPiPBtn.setOnClickListener { goIntoPiP() }
             topAudioOnlyBtn.setOnClickListener { toggleAudioOnly() }
-            topFitBtn.setOnClickListener { cycleFit() }
             topMenuBtn.setOnClickListener { openTopMenu() }
             unlockBtn.setOnClickListener { unlockUI() }
             playbackDurationTxt.setOnClickListener {
@@ -210,9 +215,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                 updatePlaybackDuration(psc.durationSec)
             }
 
-            cycleAudioBtn.setOnLongClickListener { pickAudio(); true }
-            cycleSpeedBtn.setOnLongClickListener { pickSpeed(); true }
-            cycleSubsBtn.setOnLongClickListener { pickSub(); true }
+            cycleAudioBtn.setOnLongClickListener { cycleAudio(); true }
+            cycleSpeedBtn.setOnLongClickListener { cycleSpeed(); true }
+            cycleSubsBtn.setOnLongClickListener { cycleSub(); true }
             prevBtn.setOnLongClickListener { openPlaylistMenu(pauseForDialog()); true }
             nextBtn.setOnLongClickListener { openPlaylistMenu(pauseForDialog()); true }
             cycleDecoderBtn.setOnLongClickListener { pickDecoder(); true }
@@ -731,14 +736,17 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         fadeHandler.removeCallbacks(fadeRunnable)
         binding.controls.animate().cancel()
         binding.topControls.animate().cancel()
+        binding.centerControls.animate().cancel()
 
         // reset controls alpha to be visible
         binding.controls.alpha = 1f
         binding.topControls.alpha = 1f
+        binding.centerControls.alpha = 1f
 
         if (binding.controls.visibility != View.VISIBLE) {
             binding.controls.visibility = View.VISIBLE
             binding.topControls.visibility = View.VISIBLE
+            syncCenterControls()
 
             if (this.statsFPS) {
                 updateStats()
@@ -762,6 +770,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         // see http://stackoverflow.com/a/12655713/2606891
         binding.controls.visibility = View.GONE
         binding.topControls.visibility = View.GONE
+        binding.centerControls.visibility = View.GONE
         binding.statsTextView.visibility = View.GONE
 
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
@@ -1357,8 +1366,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         MPVLib.setPropertyString("video-aspect-override", "-1")
         MPVLib.setPropertyDouble("panscan", if (fitMode == 1) 1.0 else 0.0)
         MPVLib.setPropertyString("keepaspect", if (fitMode == 2) "no" else "yes")
-        val label = arrayOf(R.string.fit_fit, R.string.fit_crop, R.string.fit_stretch)[fitMode]
-        Toast.makeText(this, label, Toast.LENGTH_SHORT).show()
+        updateChips()
     }
 
     // Subtitle size: remembered between sessions and enlarged inside the PiP window
@@ -1752,14 +1760,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun updateAudioUI() {
         val audioButtons = arrayOf(R.id.prevBtn, R.id.cycleAudioBtn, R.id.playBtn,
                 R.id.cycleSpeedBtn, R.id.nextBtn)
-        val videoButtons = arrayOf(R.id.cycleAudioBtn, R.id.cycleSubsBtn, R.id.playBtn,
-                R.id.cycleDecoderBtn, R.id.cycleSpeedBtn)
+        val videoButtons = arrayOf(R.id.cycleAudioBtn, R.id.cycleSubsBtn,
+                R.id.cycleSpeedBtn, R.id.cycleFitBtn, R.id.cycleDecoderBtn)
 
         val shouldUseAudioUI = isPlayingAudioOnly()
         if (shouldUseAudioUI == useAudioUI)
             return
         useAudioUI = shouldUseAudioUI
         Log.v(TAG, "Audio UI: $useAudioUI")
+        syncCenterControls()
 
         val seekbarGroup = binding.controlsSeekbarGroup
         val buttonGroup = binding.controlsButtonGroup
@@ -1845,12 +1854,59 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun updatePlaybackStatus(paused: Boolean) {
         val r = if (paused) R.drawable.ic_play_arrow_black_24dp else R.drawable.ic_pause_black_24dp
         binding.playBtn.setImageResource(r)
+        binding.centerPlayBtn.setImageResource(r)
 
         updatePiPParams()
         if (paused) {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    /** The big centre buttons belong to the video UI only, and follow the visibility of the controls. */
+    private fun syncCenterControls() {
+        binding.centerControls.visibility =
+            if (!useAudioUI && binding.controls.visibility == View.VISIBLE) View.VISIBLE else View.GONE
+    }
+
+    /** Shows the current audio / subtitle choice on the chips. */
+    private fun updateChips() {
+        val audioName = player.tracks["audio"]?.firstOrNull { it.mpvId == player.aid }?.name
+        binding.cycleAudioBtn.text = getString(R.string.chip_audio, audioName ?: getString(R.string.track_off))
+        val subName = player.tracks["sub"]?.firstOrNull { it.mpvId == player.sid }?.name
+        binding.cycleSubsBtn.text = getString(R.string.chip_subs, subName ?: getString(R.string.track_off))
+        binding.cycleFitBtn.text = getString(
+            when (fitMode) { 1 -> R.string.fit_crop; 2 -> R.string.fit_stretch; else -> R.string.fit_fit })
+    }
+
+    private fun pickFit() {
+        val names = arrayOf(
+            getString(R.string.fit_fit), getString(R.string.fit_crop), getString(R.string.fit_stretch),
+            "16:9", "16:10", "4:3", "2.35:1")
+        val restore = pauseForDialog()
+        with (AlertDialog.Builder(this)) {
+            setItems(names) { dialog, item ->
+                when (item) {
+                    0, 1, 2 -> {
+                        fitMode = item
+                        MPVLib.setPropertyString("video-aspect-override", "-1")
+                        MPVLib.setPropertyDouble("panscan", if (item == 1) 1.0 else 0.0)
+                        MPVLib.setPropertyString("keepaspect", if (item == 2) "no" else "yes")
+                    }
+                    else -> {
+                        fitMode = 0
+                        MPVLib.setPropertyString("keepaspect", "yes")
+                        MPVLib.setPropertyDouble("panscan", 0.0)
+                        MPVLib.setPropertyString("video-aspect-override",
+                            arrayOf("16:9", "16:10", "4:3", "2.35")[item - 3])
+                    }
+                }
+                updateChips()
+                dialog.dismiss()
+            }
+            setOnDismissListener { restore() }
+            create().show()
         }
     }
 
@@ -2017,7 +2073,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun eventPropertyUi(property: String, dummy: Any?, metaUpdated: Boolean) {
         if (!activityIsForeground) return
         when (property) {
-            "track-list" -> player.loadTracks()
+            "track-list" -> { player.loadTracks(); updateChips() }
             "current-tracks/audio/selected", "current-tracks/video/image" -> updateAudioUI()
             "hwdec-current" -> updateDecoderButton()
         }
@@ -2080,6 +2136,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             })
         } else if (property == "current-tracks/audio/selected") {
             updateAudioPresence()
+            eventUiHandler.post { updateChips() }
+        } else if (property == "current-tracks/sub/selected") {
+            eventUiHandler.post { updateChips() }
         }
 
         if (property == "pause" || property == "current-tracks/audio/selected")

@@ -19,6 +19,8 @@
     <string name="pref_sub_adaptive_summary">Each subtitle gets the biggest size that fits in the allowed number of lines: short phrases big, long ones smaller. The Subtitle size in the advanced menu is the largest size used.</string>
     <string name="pref_sub_lines_full_title">Subtitle lines, full screen</string>
     <string name="pref_sub_lines_pip_title">Subtitle lines, PiP and small window</string>
+    <string name="chip_audio">Audio · %s</string>
+    <string name="chip_subs">Subs · %s</string>
     <string name="recent_title">Recent</string>
     <string name="recent_remove">Remove from recent</string>
     <string name="label_share_intent">Play in mpv</string>
