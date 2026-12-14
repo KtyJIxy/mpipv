@@ -1274,10 +1274,30 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         dialog = with (AlertDialog.Builder(this)) {
             val inflater = LayoutInflater.from(context)
             setView(impl.buildView(inflater))
+            setNeutralButton(R.string.sub_size) { _, _ -> pickSubSize(pauseForDialog()) }
+            setPositiveButton(
+                getString(R.string.sub_adaptive_button,
+                    getString(if (subAdaptiveEnabled()) R.string.state_on else R.string.state_off))
+            ) { _, _ -> toggleSubAdaptive() }
             setOnDismissListener { restore() }
             create()
         }
         dialog.show()
+    }
+
+    private fun toggleSubAdaptive() {
+        val prefs = getDefaultSharedPreferences(this)
+        val now = !subAdaptiveEnabled()
+        prefs.edit().putBoolean("sub_adaptive", now).apply()
+        if (now) {
+            lastFitPercent = -1
+            refitSubtitle()
+        } else {
+            // back to the plain size the user chose
+            MPVLib.setPropertyDouble("sub-scale", userSubScale())
+        }
+        Toast.makeText(this, getString(R.string.sub_adaptive_button,
+            getString(if (now) R.string.state_on else R.string.state_off)), Toast.LENGTH_SHORT).show()
     }
 
     private fun openPlaylistMenu(restore: StateRestoreCallback) {
