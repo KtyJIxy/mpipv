@@ -15,7 +15,7 @@ object RecentVideos {
     private const val KEY = "recent_videos"
     private const val MAX = 30
 
-    data class Entry(val path: String, val name: String)
+    data class Entry(val path: String, val name: String, val pos: Int = 0, val dur: Int = 0)
 
     fun load(context: Context): List<Entry> {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
@@ -24,7 +24,7 @@ object RecentVideos {
             val arr = JSONArray(raw)
             (0 until arr.length()).map {
                 val o = arr.getJSONObject(it)
-                Entry(o.getString("p"), o.getString("n"))
+                Entry(o.getString("p"), o.getString("n"), o.optInt("t", 0), o.optInt("d", 0))
             }
         } catch (e: Exception) {
             emptyList()
@@ -34,16 +34,31 @@ object RecentVideos {
     private fun save(context: Context, list: List<Entry>) {
         val arr = JSONArray()
         for (e in list)
-            arr.put(JSONObject().put("p", e.path).put("n", e.name))
+            arr.put(JSONObject().put("p", e.path).put("n", e.name).put("t", e.pos).put("d", e.dur))
         PreferenceManager.getDefaultSharedPreferences(context).edit()
             .putString(KEY, arr.toString()).apply()
     }
 
     fun add(context: Context, path: String) {
-        val entry = Entry(path, displayName(context, path))
-        val list = load(context).filter { it.path != path }.toMutableList()
+        val old = load(context)
+        val prev = old.firstOrNull { it.path == path }
+        val entry = Entry(path, prev?.name ?: displayName(context, path), prev?.pos ?: 0, prev?.dur ?: 0)
+        val list = old.filter { it.path != path }.toMutableList()
         list.add(0, entry)
         save(context, list.take(MAX))
+    }
+
+    /** Remembers how far the video got, for the progress shown in the list. */
+    fun updateProgress(context: Context, path: String, pos: Int, dur: Int) {
+        if (dur <= 0)
+            return
+        val list = load(context)
+        if (list.none { it.path == path })
+            return
+        val finished = pos >= dur - 15
+        save(context, list.map {
+            if (it.path == path) it.copy(pos = if (finished) dur else pos, dur = dur) else it
+        })
     }
 
     fun remove(context: Context, path: String) {

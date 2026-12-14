@@ -144,9 +144,27 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
 
     private fun refreshRecent() {
         recent = RecentVideos.load(requireContext())
-        binding.recentList.adapter = ArrayAdapter(
-            requireContext(), R.layout.recent_item, android.R.id.text1, recent.map { it.name }
-        )
+        binding.recentList.adapter = object : ArrayAdapter<RecentVideos.Entry>(
+            requireContext(), R.layout.recent_item, android.R.id.text1, recent
+        ) {
+            override fun getView(position: Int, convertView: View?, parent: android.view.ViewGroup): View {
+                val v = convertView ?: layoutInflater.inflate(R.layout.recent_item, parent, false)
+                val e = getItem(position)!!
+                v.findViewById<android.widget.TextView>(android.R.id.text1).text = e.name
+                val info = v.findViewById<android.widget.TextView>(R.id.recentInfo)
+                if (e.dur > 0) {
+                    info.visibility = View.VISIBLE
+                    info.text = if (e.pos >= e.dur)
+                        getString(R.string.recent_watched, Utils.prettyTime(e.dur))
+                    else
+                        getString(R.string.recent_progress,
+                            Utils.prettyTime(e.pos), Utils.prettyTime(e.dur), e.pos * 100 / e.dur)
+                } else {
+                    info.visibility = View.GONE
+                }
+                return v
+            }
+        }
         updateTopVisibility(resources.configuration)
     }
 

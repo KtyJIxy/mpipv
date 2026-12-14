@@ -339,7 +339,18 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         volumeControlStream = STREAM_TYPE
     }
 
+    /** Remember the position of the current video for the Recent list. */
+    private fun saveRecentProgress() {
+        val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return
+        try {
+            RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec)
+        } catch (e: Exception) {
+            Log.w(TAG, "could not save recent progress", e)
+        }
+    }
+
     private fun finishWithResult(code: Int, includeTimePos: Boolean = false) {
+        saveRecentProgress()
         // Refer to http://mpv-android.github.io/mpv-android/intent.html
         // FIXME: should track end-file events to accurately report OK vs CANCELED
         if (isFinishing) // only count first call
@@ -469,6 +480,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun onPauseImpl() {
+        saveRecentProgress()
         val shouldBackground = shouldBackground()
 
         activityIsForeground = false

@@ -24,6 +24,8 @@
     <string name="sub_adaptive_button">Adaptive: %s</string>
     <string name="state_on">on</string>
     <string name="state_off">off</string>
+    <string name="recent_progress">%1$s / %2$s · %3$d%%</string>
+    <string name="recent_watched">Watched · %1$s</string>
     <string name="recent_title">Recent</string>
     <string name="recent_remove">Remove from recent</string>
     <string name="label_share_intent">Play in mpv</string>
