@@ -162,6 +162,14 @@
         </TableRow>
 
         <Button
+            android:id="@+id/subSizeBtn"
+            style="@style/Widget.AppCompat.Button.Borderless"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/sub_size"
+            android:textAllCaps="false" />
+
+        <Button
             android:id="@+id/aspectBtn"
             style="@style/Widget.AppCompat.Button.Borderless"
             android:layout_width="match_parent"

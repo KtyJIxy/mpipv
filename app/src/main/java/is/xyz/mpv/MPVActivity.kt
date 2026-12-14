@@ -201,6 +201,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             topLockBtn.setOnClickListener { lockUI() }
             topPiPBtn.setOnClickListener { goIntoPiP() }
             topAudioOnlyBtn.setOnClickListener { toggleAudioOnly() }
+            topFitBtn.setOnClickListener { cycleFit() }
             topMenuBtn.setOnClickListener { openTopMenu() }
             unlockBtn.setOnClickListener { unlockUI() }
             playbackDurationTxt.setOnClickListener {
@@ -1026,8 +1027,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (state) {
             lockedUI = true
             hideControls()
+            // the window is tiny, so make subtitles bigger while in it
+            val base = MPVLib.getPropertyDouble("sub-scale") ?: 1.0
+            subScaleBeforePiP = base
+            MPVLib.setPropertyString("sub-ass-override", "scale")
+            MPVLib.setPropertyDouble("sub-scale", base * PIP_SUB_BOOST)
             return
         }
+        subScaleBeforePiP?.let { MPVLib.setPropertyDouble("sub-scale", it) }
+        subScaleBeforePiP = null
 
         unlockUI()
         // For whatever stupid reason Android provides no good detection for when PiP is exited
@@ -1331,6 +1339,43 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
     }
 
+    private var fitMode = 0
+
+    /** Cycle between fit, crop (fill the screen) and stretch. */
+    private fun cycleFit() {
+        fitMode = (fitMode + 1) % 3
+        MPVLib.setPropertyString("video-aspect-override", "-1")
+        MPVLib.setPropertyDouble("panscan", if (fitMode == 1) 1.0 else 0.0)
+        MPVLib.setPropertyString("keepaspect", if (fitMode == 2) "no" else "yes")
+        val label = arrayOf(R.string.fit_fit, R.string.fit_crop, R.string.fit_stretch)[fitMode]
+        Toast.makeText(this, label, Toast.LENGTH_SHORT).show()
+    }
+
+    // Subtitle size: remembered between sessions and enlarged inside the PiP window
+    private var subScaleApplied = false
+    private var subScaleBeforePiP: Double? = null
+
+    private fun applySavedSubScale() {
+        if (subScaleApplied)
+            return
+        subScaleApplied = true
+        val saved = getDefaultSharedPreferences(this).getFloat("sub_scale", 1f).toDouble()
+        if (saved != 1.0) {
+            MPVLib.setPropertyString("sub-ass-override", "scale")
+            MPVLib.setPropertyDouble("sub-scale", saved)
+        }
+    }
+
+    private fun pickSubSize(restoreState: StateRestoreCallback) {
+        MPVLib.setPropertyString("sub-ass-override", "scale")
+        genericPickerDialog(DecimalPickerDialog(0.3, 5.0), R.string.sub_size, "sub-scale") {
+            MPVLib.getPropertyDouble("sub-scale")?.let {
+                getDefaultSharedPreferences(this).edit().putFloat("sub_scale", it.toFloat()).apply()
+            }
+            restoreState()
+        }
+    }
+
     private var audioOnlyMode = false
 
     private fun toggleAudioOnly() {
@@ -1573,6 +1618,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             genericPickerDialog(picker, R.string.audio_delay, "audio-delay", restoreState)
             false
         })
+        buttons.add(MenuItem(R.id.subSizeBtn) {
+            pickSubSize(restoreState)
+            false
+        })
         buttons.add(MenuItem(R.id.subDelayBtn) {
             val picker = SubDelayDialog(-600.0, 600.0)
             val dialog = with(AlertDialog.Builder(this)) {
@@ -1599,7 +1648,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (player.aid == -1 || player.vid == -1)
             hiddenButtons.add(R.id.audioDelayBtn)
         if (player.sid == -1 && player.secondarySid == -1)
-            hiddenButtons.addAll(arrayOf(R.id.subDelayBtn, R.id.rowSubSeek))
+            hiddenButtons.addAll(arrayOf(R.id.subDelayBtn, R.id.rowSubSeek, R.id.subSizeBtn))
         /******/
 
         genericMenu(R.layout.dialog_advanced_menu, buttons, hiddenButtons, restoreState)
@@ -2036,6 +2085,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun event(eventId: Int) {
+        if (eventId == MpvEvent.MPV_EVENT_FILE_LOADED)
+            applySavedSubScale()
         if (eventId == MpvEvent.MPV_EVENT_END_FILE) {
             psc.eof()
             updateMediaSession()
@@ -2171,6 +2222,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         private const val TAG = "mpv"
         // widest aspect ratio Android accepts for PiP is 2.39:1; wider ratio = larger window
         private const val PIP_WIDE_ASPECT = 2.38
+        // subtitle size multiplier while in the PiP window
+        private const val PIP_SUB_BOOST = 1.8
         @Volatile
         var instance: MPVActivity? = null
         // how long should controls be displayed on screen (ms)

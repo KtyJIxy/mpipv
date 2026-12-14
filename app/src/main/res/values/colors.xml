@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <item name="primary" type="color">#1f9d5c</item>
-    <item name="primary_dark" type="color">#0f6b3c</item>
-    <item name="accent" type="color">#3de89a</item>
+    <item name="primary" type="color">#0f6b3c</item>
+    <item name="primary_dark" type="color">#0a4a2a</item>
+    <item name="accent" type="color">#1f9d5c</item>
 
     <color name="tint_normal">#ffffff</color>
     <color name="tint_disabled">#3c3c3c</color>
