@@ -269,6 +269,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         // Initialize listeners for the player view
         initListeners()
+        binding.player.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or2, ob ->
+            if (r - l != or2 - ol || b - t != ob - ot)
+                eventUiHandler.post { lastFitPercent = -1; refitSubtitle() }
+        }
 
         gestures = TouchGestures(this)
 
@@ -1027,6 +1031,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (state) {
             lockedUI = true
             hideControls()
+            if (subAdaptiveEnabled()) {
+                eventUiHandler.post { lastFitPercent = -1; refitSubtitle() }
+                return
+            }
             // the window is tiny, so make subtitles bigger while in it
             val base = MPVLib.getPropertyDouble("sub-scale") ?: 1.0
             subScaleBeforePiP = base
@@ -1036,6 +1044,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
         subScaleBeforePiP?.let { MPVLib.setPropertyDouble("sub-scale", it) }
         subScaleBeforePiP = null
+        if (subAdaptiveEnabled())
+            eventUiHandler.post { lastFitPercent = -1; refitSubtitle() }
 
         unlockUI()
         // For whatever stupid reason Android provides no good detection for when PiP is exited
@@ -1368,11 +1378,51 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     private fun pickSubSize(restoreState: StateRestoreCallback) {
         MPVLib.setPropertyString("sub-ass-override", "scale")
+        // with adaptive size the property holds a per-line value; show the user's largest size
+        if (subAdaptiveEnabled())
+            MPVLib.setPropertyDouble("sub-scale", userSubScale())
         genericPickerDialog(DecimalPickerDialog(0.3, 5.0), R.string.sub_size, "sub-scale") {
             MPVLib.getPropertyDouble("sub-scale")?.let {
                 getDefaultSharedPreferences(this).edit().putFloat("sub_scale", it.toFloat()).apply()
             }
+            refitSubtitle()
             restoreState()
+        }
+    }
+
+    // Adaptive subtitle size: biggest size that fits in a few lines, per subtitle line
+    private var lastSubText = ""
+    private var lastFitPercent = -1
+
+    private fun subAdaptiveEnabled() =
+        getDefaultSharedPreferences(this).getBoolean("sub_adaptive", true)
+
+    private fun userSubScale() =
+        getDefaultSharedPreferences(this).getFloat("sub_scale", 1f).toDouble()
+
+    private fun refitSubtitle() {
+        if (isFinishing || !subAdaptiveEnabled())
+            return
+        val text = lastSubText.trim()
+        if (text.isEmpty())
+            return
+        val w = binding.player.width
+        val h = binding.player.height
+        if (w <= 0 || h <= 0)
+            return
+        val prefs = getDefaultSharedPreferences(this)
+        val small = w < resources.displayMetrics.widthPixels * SMALL_WINDOW_FRACTION
+        val maxLines = (prefs.getString(if (small) "sub_lines_pip" else "sub_lines_full", "2") ?: "2")
+            .toIntOrNull() ?: 2
+        val refPx = (MPVLib.getPropertyDouble("sub-font-size") ?: 55.0) * h / 720.0
+        // small windows (PiP) may go bigger, since mpv shrinks text with the window
+        val maxPercent = (userSubScale() * 100 * (if (small) PIP_SUB_BOOST_ADAPTIVE else 1.0)).toInt()
+        val heightLimit = (h * (if (small) 0.35 else 0.28)).toInt()
+        val percent = SubtitleFit.fitPercent(text, refPx, w, heightLimit, maxLines, maxPercent)
+        if (percent != lastFitPercent) {
+            lastFitPercent = percent
+            MPVLib.setPropertyString("sub-ass-override", "scale")
+            MPVLib.setPropertyDouble("sub-scale", percent / 100.0)
         }
     }
 
@@ -2076,6 +2126,12 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun eventProperty(property: String, value: String) {
+        if (property == "sub-text") {
+            eventUiHandler.post {
+                lastSubText = value
+                refitSubtitle()
+            }
+        }
         val metaUpdated = psc.update(property, value)
         if (metaUpdated)
             updateMediaSession()
@@ -2224,6 +2280,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         private const val PIP_WIDE_ASPECT = 2.38
         // subtitle size multiplier while in the PiP window
         private const val PIP_SUB_BOOST = 1.8
+        private const val PIP_SUB_BOOST_ADAPTIVE = 2.0
+        // windows narrower than this fraction of the screen count as small (PiP)
+        private const val SMALL_WINDOW_FRACTION = 0.8
         @Volatile
         var instance: MPVActivity? = null
         // how long should controls be displayed on screen (ms)

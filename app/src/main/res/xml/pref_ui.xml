@@ -10,6 +10,31 @@
         android:entryValues="@array/auto_rotation_values"
         android:title="@string/pref_auto_rotation_title" />
 
+    <SwitchPreferenceCompat
+        app:iconSpaceReserved="false"
+        android:defaultValue="true"
+        android:key="sub_adaptive"
+        android:summary="@string/pref_sub_adaptive_summary"
+        android:title="@string/pref_sub_adaptive_title" />
+
+    <ListPreference
+        android:defaultValue="2"
+        app:iconSpaceReserved="false"
+        android:key="sub_lines_full"
+        android:summary="%s"
+        android:entries="@array/sub_lines_values"
+        android:entryValues="@array/sub_lines_values"
+        android:title="@string/pref_sub_lines_full_title" />
+
+    <ListPreference
+        android:defaultValue="2"
+        app:iconSpaceReserved="false"
+        android:key="sub_lines_pip"
+        android:summary="%s"
+        android:entries="@array/sub_lines_values"
+        android:entryValues="@array/sub_lines_values"
+        android:title="@string/pref_sub_lines_pip_title" />
+
     <ListPreference
         android:defaultValue="normal"
         app:iconSpaceReserved="false"
