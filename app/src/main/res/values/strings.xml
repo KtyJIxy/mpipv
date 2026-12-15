@@ -3,7 +3,7 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity" translatable="false">PlusPlayMPV</string>
+    <string name="mpv_activity" translatable="false">mPiPv</string>
     <string name="audio_only_toggle">Audio only</string>
     <string name="audio_only_on">Audio only: video off</string>
     <string name="audio_only_off">Video on</string>

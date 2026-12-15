@@ -1,6 +1,6 @@
-# PlusPlayMPV
+# mPiPv
 
-PlusPlayMPV is a fork of [mpv-android](https://github.com/mpv-android/mpv-android) (MIT licensed) that plays on libmpv, so it decodes video in software when the phone has no hardware decoder for it (for example HEVC 10-bit).
+mPiPv is a Picture-in-Picture-centric player for older Android devices, built on libmpv. It is a fork of [mpv-android](https://github.com/mpv-android/mpv-android) (MIT licensed) that carries over the features of PlusPlayPiP, itself a fork of PlusPlay. Because it plays on libmpv, it decodes video in software when the phone has no hardware decoder for it (for example HEVC 10-bit).
 
 Changes on top of mpv-android:
 
