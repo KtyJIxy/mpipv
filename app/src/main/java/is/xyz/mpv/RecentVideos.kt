@@ -61,7 +61,11 @@ object RecentVideos {
         })
     }
 
+    fun thumbFile(context: Context, path: String): File =
+        File(File(context.cacheDir, "thumbs"), Integer.toHexString(path.hashCode()) + ".jpg")
+
     fun remove(context: Context, path: String) {
+        thumbFile(context, path).delete()
         save(context, load(context).filter { it.path != path })
     }
 

@@ -342,6 +342,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     /** Remember the position of the current video for the Recent list. */
     private fun saveRecentProgress() {
         val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return
+        if (!useAudioUI && psc.positionSec > 3) {
+            try {
+                val f = RecentVideos.thumbFile(this, key)
+                f.parentFile?.mkdirs()
+                MPVLib.command(arrayOf("screenshot-to-file", f.absolutePath, "video"))
+            } catch (e: Exception) {
+                Log.w(TAG, "could not save thumbnail", e)
+            }
+        }
         try {
             RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec)
         } catch (e: Exception) {
@@ -1416,18 +1425,68 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
     }
 
+    private var subPreviewActive = false
+
+    /** Subtitle size slider; the subtitle on the screen changes while dragging. */
     private fun pickSubSize(restoreState: StateRestoreCallback) {
         MPVLib.setPropertyString("sub-ass-override", "scale")
-        // with adaptive size the property holds a per-line value; show the user's largest size
-        if (subAdaptiveEnabled())
-            MPVLib.setPropertyDouble("sub-scale", userSubScale())
-        genericPickerDialog(DecimalPickerDialog(0.3, 5.0), R.string.sub_size, "sub-scale") {
-            MPVLib.getPropertyDouble("sub-scale")?.let {
-                getDefaultSharedPreferences(this).edit().putFloat("sub_scale", it.toFloat()).apply()
-            }
-            refitSubtitle()
-            restoreState()
+        val prefs = getDefaultSharedPreferences(this)
+        val startPercent = (userSubScale() * 100).toInt().coerceIn(30, 500)
+        var chosen = startPercent
+
+        val box = android.widget.LinearLayout(this)
+        box.orientation = android.widget.LinearLayout.VERTICAL
+        val pad = Utils.convertDp(this, 20f)
+        box.setPadding(pad, pad / 2, pad, 0)
+        val label = android.widget.TextView(this)
+        val bar = SeekBar(this)
+        bar.max = 500 - 30
+        fun show(p: Int) {
+            chosen = p
+            label.text = String.format("%.2f×", p / 100.0)
+            subPreviewActive = true
+            MPVLib.setPropertyDouble("sub-scale", p / 100.0)
         }
+        bar.progress = startPercent - 30
+        label.text = String.format("%.2f×", startPercent / 100.0)
+        bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar?, value: Int, fromUser: Boolean) {
+                if (fromUser) show(value + 30)
+            }
+            override fun onStartTrackingTouch(sb: SeekBar?) {}
+            override fun onStopTrackingTouch(sb: SeekBar?) {}
+        })
+        box.addView(label)
+        box.addView(bar)
+
+        val dialog = with(AlertDialog.Builder(this)) {
+            setTitle(R.string.sub_size)
+            setView(box)
+            setPositiveButton(R.string.dialog_ok) { _, _ ->
+                prefs.edit().putFloat("sub_scale", chosen / 100f).apply()
+            }
+            setNeutralButton(R.string.sub_size_reset) { _, _ ->
+                chosen = 100
+                prefs.edit().putFloat("sub_scale", 1f).apply()
+            }
+            setNegativeButton(R.string.dialog_cancel) { d, _ -> d.cancel() }
+            setOnDismissListener {
+                subPreviewActive = false
+                lastFitPercent = -1
+                if (subAdaptiveEnabled())
+                    refitSubtitle()
+                else
+                    MPVLib.setPropertyDouble("sub-scale", userSubScale())
+                restoreState()
+            }
+            create()
+        }
+        // keep the picture visible while choosing: dialog on top, no dimming
+        dialog.window?.let {
+            it.setGravity(android.view.Gravity.TOP)
+            it.setDimAmount(0f)
+        }
+        dialog.show()
     }
 
     // Adaptive subtitle size: biggest size that fits in a few lines, per subtitle line
@@ -1441,7 +1500,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         getDefaultSharedPreferences(this).getFloat("sub_scale", 1f).toDouble()
 
     private fun refitSubtitle() {
-        if (isFinishing || !subAdaptiveEnabled())
+        if (isFinishing || !subAdaptiveEnabled() || subPreviewActive)
             return
         val text = lastSubText.trim()
         if (text.isEmpty())

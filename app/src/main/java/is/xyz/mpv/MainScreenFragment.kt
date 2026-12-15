@@ -141,6 +141,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     }
 
     private var recent: List<RecentVideos.Entry> = emptyList()
+    private val thumbCache = android.util.LruCache<String, android.graphics.Bitmap>(40)
 
     private fun refreshRecent() {
         recent = RecentVideos.load(requireContext())
@@ -151,6 +152,20 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
                 val v = convertView ?: layoutInflater.inflate(R.layout.recent_item, parent, false)
                 val e = getItem(position)!!
                 v.findViewById<android.widget.TextView>(android.R.id.text1).text = e.name
+                val thumb = v.findViewById<android.widget.ImageView>(R.id.recentThumb)
+                val tf = RecentVideos.thumbFile(requireContext(), e.path)
+                var bmp: android.graphics.Bitmap? = null
+                if (tf.exists()) {
+                    val cacheKey = tf.path + tf.lastModified()
+                    bmp = thumbCache.get(cacheKey)
+                    if (bmp == null) {
+                        val opts = android.graphics.BitmapFactory.Options().apply { inSampleSize = 4 }
+                        bmp = android.graphics.BitmapFactory.decodeFile(tf.path, opts)
+                        if (bmp != null)
+                            thumbCache.put(cacheKey, bmp)
+                    }
+                }
+                thumb.setImageBitmap(bmp)
                 val info = v.findViewById<android.widget.TextView>(R.id.recentInfo)
                 if (e.dur > 0) {
                     info.visibility = View.VISIBLE
