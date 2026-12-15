@@ -15,7 +15,16 @@ object RecentVideos {
     private const val KEY = "recent_videos"
     private const val MAX = 30
 
-    data class Entry(val path: String, val name: String, val pos: Int = 0, val dur: Int = 0)
+    /** Per-video choices that are restored when the video is opened again. */
+    data class VideoSettings(
+        val aid: Int, val sid: Int, val subDelay: Double, val audioDelay: Double,
+        val panscan: Double, val keepAspect: String, val aspect: String
+    )
+
+    data class Entry(
+        val path: String, val name: String, val pos: Int = 0, val dur: Int = 0,
+        val settings: VideoSettings? = null
+    )
 
     fun load(context: Context): List<Entry> {
         val prefs = PreferenceManager.getDefaultSharedPreferences(context)
@@ -24,7 +33,16 @@ object RecentVideos {
             val arr = JSONArray(raw)
             (0 until arr.length()).map {
                 val o = arr.getJSONObject(it)
-                Entry(o.getString("p"), o.getString("n"), o.optInt("t", 0), o.optInt("d", 0))
+                Entry(
+                    o.getString("p"), o.getString("n"), o.optInt("t", 0), o.optInt("d", 0),
+                    o.optJSONObject("v")?.let { v ->
+                        VideoSettings(
+                            v.optInt("a", -1), v.optInt("s", -1), v.optDouble("sd", 0.0),
+                            v.optDouble("ad", 0.0), v.optDouble("pz", 0.0),
+                            v.optString("ka", "yes"), v.optString("va", "-1")
+                        )
+                    }
+                )
             }
         } catch (e: Exception) {
             emptyList()
@@ -34,7 +52,14 @@ object RecentVideos {
     private fun save(context: Context, list: List<Entry>) {
         val arr = JSONArray()
         for (e in list)
-            arr.put(JSONObject().put("p", e.path).put("n", e.name).put("t", e.pos).put("d", e.dur))
+        {
+            val o = JSONObject().put("p", e.path).put("n", e.name).put("t", e.pos).put("d", e.dur)
+            e.settings?.let { v ->
+                o.put("v", JSONObject().put("a", v.aid).put("s", v.sid).put("sd", v.subDelay)
+                    .put("ad", v.audioDelay).put("pz", v.panscan).put("ka", v.keepAspect).put("va", v.aspect))
+            }
+            arr.put(o)
+        }
         PreferenceManager.getDefaultSharedPreferences(context).edit()
             .putString(KEY, arr.toString()).apply()
     }
@@ -42,14 +67,14 @@ object RecentVideos {
     fun add(context: Context, path: String) {
         val old = load(context)
         val prev = old.firstOrNull { it.path == path }
-        val entry = Entry(path, prev?.name ?: displayName(context, path), prev?.pos ?: 0, prev?.dur ?: 0)
+        val entry = prev ?: Entry(path, displayName(context, path))
         val list = old.filter { it.path != path }.toMutableList()
         list.add(0, entry)
         save(context, list.take(MAX))
     }
 
     /** Remembers how far the video got, for the progress shown in the list. */
-    fun updateProgress(context: Context, path: String, pos: Int, dur: Int) {
+    fun updateProgress(context: Context, path: String, pos: Int, dur: Int, settings: VideoSettings? = null) {
         if (dur <= 0)
             return
         val list = load(context)
@@ -57,7 +82,10 @@ object RecentVideos {
             return
         val finished = pos >= dur - 15
         save(context, list.map {
-            if (it.path == path) it.copy(pos = if (finished) dur else pos, dur = dur) else it
+            if (it.path == path)
+                it.copy(pos = if (finished) dur else pos, dur = dur, settings = settings ?: it.settings)
+            else
+                it
         })
     }
 
