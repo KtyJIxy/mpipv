@@ -343,6 +343,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var resumeFallbackSec = 0
 
     /** Position remembered in the Recent list, used if mpv's own resume data is missing. */
+    /** Subtitle files the user added to this video, remembered for next time. */
+    private val externalSubs = mutableListOf<String>()
     private var resumeSettings: RecentVideos.VideoSettings? = null
 
     private fun findResumeFallback(): Int {
@@ -351,11 +353,13 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return 0
         val e = RecentVideos.load(this).firstOrNull { it.path == key } ?: return 0
         resumeSettings = e.settings
+        e.settings?.subs?.let { externalSubs.addAll(it) }
         return if (e.pos > 5 && e.pos < e.dur - 15) e.pos else 0
     }
 
     /** Puts back the audio / subtitle track, delays and picture fit chosen last time. */
     private fun restoreVideoSettings(v: RecentVideos.VideoSettings) {
+        v.subs.forEach { MPVLib.command(arrayOf("sub-add", it, "cached")) }
         if (v.aid > 0)
             player.aid = v.aid
         player.sid = v.sid
@@ -387,7 +391,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                     MPVLib.getPropertyDouble("audio-delay") ?: 0.0,
                     MPVLib.getPropertyDouble("panscan") ?: 0.0,
                     MPVLib.getPropertyString("keepaspect") ?: "yes",
-                    MPVLib.getPropertyString("video-aspect-override") ?: "-1")
+                    MPVLib.getPropertyString("video-aspect-override") ?: "-1",
+                    externalSubs.toList())
             else null
             RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec, settings)
         } catch (e: Exception) {
@@ -1590,7 +1595,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var lastFitPercent = -1
 
     private fun subAdaptiveEnabled() =
-        getDefaultSharedPreferences(this).getBoolean("sub_adaptive", false)
+        getDefaultSharedPreferences(this).getBoolean("sub_adaptive", true)
 
     private fun userSubScalePip() =
         getDefaultSharedPreferences(this).getFloat("sub_scale_pip", SUB_SCALE_PIP_DEFAULT_PERCENT / 100f).toDouble()
@@ -1727,6 +1732,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         else
             path
         MPVLib.command(arrayOf(cmd, path2, "cached"))
+        if (cmd == "sub-add" && path2 !in externalSubs)
+            externalSubs.add(path2)
     }
 
     private fun openTopMenu() {

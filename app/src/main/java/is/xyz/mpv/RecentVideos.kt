@@ -18,7 +18,8 @@ object RecentVideos {
     /** Per-video choices that are restored when the video is opened again. */
     data class VideoSettings(
         val aid: Int, val sid: Int, val subDelay: Double, val audioDelay: Double,
-        val panscan: Double, val keepAspect: String, val aspect: String
+        val panscan: Double, val keepAspect: String, val aspect: String,
+        val subs: List<String> = emptyList()
     )
 
     data class Entry(
@@ -39,7 +40,8 @@ object RecentVideos {
                         VideoSettings(
                             v.optInt("a", -1), v.optInt("s", -1), v.optDouble("sd", 0.0),
                             v.optDouble("ad", 0.0), v.optDouble("pz", 0.0),
-                            v.optString("ka", "yes"), v.optString("va", "-1")
+                            v.optString("ka", "yes"), v.optString("va", "-1"),
+                            v.optJSONArray("x")?.let { a -> (0 until a.length()).map { i -> a.getString(i) } } ?: emptyList()
                         )
                     }
                 )
@@ -56,7 +58,8 @@ object RecentVideos {
             val o = JSONObject().put("p", e.path).put("n", e.name).put("t", e.pos).put("d", e.dur)
             e.settings?.let { v ->
                 o.put("v", JSONObject().put("a", v.aid).put("s", v.sid).put("sd", v.subDelay)
-                    .put("ad", v.audioDelay).put("pz", v.panscan).put("ka", v.keepAspect).put("va", v.aspect))
+                    .put("ad", v.audioDelay).put("pz", v.panscan).put("ka", v.keepAspect).put("va", v.aspect)
+                    .put("x", JSONArray(v.subs)))
             }
             arr.put(o)
         }

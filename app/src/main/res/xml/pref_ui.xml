@@ -12,7 +12,7 @@
 
     <SwitchPreferenceCompat
         app:iconSpaceReserved="false"
-        android:defaultValue="false"
+        android:defaultValue="true"
         android:key="sub_adaptive"
         android:summary="@string/pref_sub_adaptive_summary"
         android:title="@string/pref_sub_adaptive_title" />
