@@ -1387,6 +1387,99 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         dialog.show()
     }
 
+    private fun toggleSubAdaptive() {
+        val prefs = getDefaultSharedPreferences(this)
+        val now = !subAdaptiveEnabled()
+        prefs.edit().putBoolean("sub_adaptive", now).apply()
+        if (now) {
+            lastFitPercent = -1
+            refitSubtitle()
+        } else {
+            // back to the plain size the user chose
+            MPVLib.setPropertyDouble("sub-scale", userSubScale())
+        }
+        Toast.makeText(this, getString(R.string.sub_adaptive_button,
+            getString(if (now) R.string.state_on else R.string.state_off)), Toast.LENGTH_SHORT).show()
+    }
+
+    private fun openPlaylistMenu(restore: StateRestoreCallback) {
+        val impl = PlaylistDialog(player)
+        lateinit var dialog: AlertDialog
+
+        impl.listeners = object : PlaylistDialog.Listeners {
+            private fun openFilePicker(skip: Int) {
+                openFilePickerFor(RCODE_LOAD_FILE, "", skip, true) { result, data ->
+                    if (result == RESULT_OK) {
+                        val path = data!!.getStringExtra("path")!!
+                        MPVLib.command(arrayOf("loadfile", path, "append"))
+                        impl.refresh()
+                    }
+                }
+            }
+            override fun pickFile() = openFilePicker(FilePickerActivity.FILE_PICKER)
+
+            override fun openUrl() {
+                val helper = Utils.OpenUrlDialog(this@MPVActivity)
+                with (helper) {
+                    builder.setPositiveButton(R.string.dialog_ok) { _, _ ->
+                        MPVLib.command(arrayOf("loadfile", helper.text, "append"))
+                        impl.refresh()
+                    }
+                    builder.setNegativeButton(R.string.dialog_cancel) { dialog, _ -> dialog.cancel() }
+                    create().show()
+                }
+            }
+
+            override fun onItemPicked(item: MPVView.PlaylistItem) {
+                MPVLib.setPropertyInt("playlist-pos", item.index)
+                dialog.dismiss()
+            }
+        }
+
+        dialog = with (AlertDialog.Builder(this)) {
+            val inflater = LayoutInflater.from(context)
+            setView(impl.buildView(inflater))
+            setOnDismissListener { restore() }
+            create()
+        }
+        dialog.show()
+    }
+
+    private fun pickDecoder() {
+        val restore = pauseForDialog()
+
+        val items = mutableListOf(
+            Pair("HW (mediacodec-copy)", "mediacodec-copy"),
+            Pair("SW", "no")
+        )
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O)
+            items.add(0, Pair("HW+ (mediacodec)", "mediacodec"))
+        val hwdecActive = player.hwdecActive
+        val selectedIndex = items.indexOfFirst { it.second == hwdecActive }
+        with (AlertDialog.Builder(this)) {
+            setSingleChoiceItems(items.map { it.first }.toTypedArray(), selectedIndex ) { dialog, idx ->
+                MPVLib.setPropertyString("hwdec", items[idx].second)
+                dialog.dismiss()
+            }
+            setOnDismissListener { restore() }
+            create().show()
+        }
+    }
+
+    private fun cycleSpeed() {
+        player.cycleSpeed()
+    }
+
+    private fun pickSpeed() {
+        // TODO: replace this with SliderPickerDialog
+        val picker = SpeedPickerDialog()
+
+        val restore = pauseForDialog()
+        genericPickerDialog(picker, R.string.title_speed_dialog, "speed") {
+            restore()
+        }
+    }
+
     private var subPreviewActive = false
 
     /** Subtitle size slider; the subtitle on the screen changes while dragging. */
