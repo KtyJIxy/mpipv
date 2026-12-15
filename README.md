@@ -1,3 +1,23 @@
+# PlusPlayMPV
+
+PlusPlayMPV is a fork of [mpv-android](https://github.com/mpv-android/mpv-android) (MIT licensed) that plays on libmpv, so it decodes video in software when the phone has no hardware decoder for it (for example HEVC 10-bit).
+
+Changes on top of mpv-android:
+
+* Recent list on the start screen, with full file names and playback progress
+* Resume from the last position by default
+* Player chips that show the current audio track, subtitles, speed and picture fit, each opening a list of choices
+* Big centre play button with -10 / +10 s
+* Fit / crop / stretch and aspect ratio choices
+* Audio-only button
+* Adaptive subtitle size: the biggest size that fits in a few lines, with separate limits for full screen and Picture-in-Picture
+* Two Picture-in-Picture sizes, normal and wide
+* Dark emerald theme and icon
+
+The original mpv-android description follows. All credit for the player itself goes to the mpv and mpv-android authors.
+
+---
+
 # mpv for Android
 
 [![Build Status](https://github.com/mpv-android/mpv-android/actions/workflows/build.yml/badge.svg?branch=master)](https://github.com/mpv-android/mpv-android/actions/workflows/build.yml)
