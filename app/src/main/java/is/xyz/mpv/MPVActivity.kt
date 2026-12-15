@@ -196,8 +196,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             nextBtn.setOnClickListener { playlistNext() }
             cycleAudioBtn.setOnClickListener { pickAudio() }
             cycleSubsBtn.setOnClickListener { pickSub() }
-            cycleFitBtn.setOnClickListener { pickFit() }
-            cycleFitBtn.setOnLongClickListener { cycleFit(); true }
+            cycleFitBtn.setOnClickListener { cycleFit() }
+            cycleFitBtn.setOnLongClickListener { pickFit(); true }
             seekBackBtn.setOnClickListener { MPVLib.command(arrayOf("seek", "-10", "relative")) }
             seekFwdBtn.setOnClickListener { MPVLib.command(arrayOf("seek", "10", "relative")) }
             centerPlayBtn.setOnClickListener { player.cyclePause() }
@@ -1296,6 +1296,13 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             val inflater = LayoutInflater.from(context)
             setView(impl.buildView(inflater))
             setNeutralButton(R.string.sub_size) { _, _ -> pickSubSize(pauseForDialog()) }
+            setNegativeButton(R.string.sub_add_file) { _, _ ->
+                val back = pauseForDialog()
+                openFilePickerFor(RCODE_EXTERNAL_SUB, R.string.open_external_sub) { result, data ->
+                    addExternalThing("sub-add", result, data)
+                    back()
+                }
+            }
             setPositiveButton(
                 getString(R.string.sub_adaptive_button,
                     getString(if (subAdaptiveEnabled()) R.string.state_on else R.string.state_off))
@@ -1418,11 +1425,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (subScaleApplied)
             return
         subScaleApplied = true
-        val saved = getDefaultSharedPreferences(this).getFloat("sub_scale", 1f).toDouble()
-        if (saved != 1.0) {
-            MPVLib.setPropertyString("sub-ass-override", "scale")
-            MPVLib.setPropertyDouble("sub-scale", saved)
-        }
+        MPVLib.setPropertyString("sub-ass-override", "scale")
+        MPVLib.setPropertyDouble("sub-scale", userSubScale())
     }
 
     private var subPreviewActive = false
@@ -1441,11 +1445,22 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         val label = android.widget.TextView(this)
         val bar = SeekBar(this)
         bar.max = 500 - 30
+        val pending = java.util.concurrent.atomic.AtomicInteger(-1)
         fun show(p: Int) {
             chosen = p
             label.text = String.format("%.2f×", p / 100.0)
             subPreviewActive = true
-            MPVLib.setPropertyDouble("sub-scale", p / 100.0)
+            // set the property off the UI thread, only the latest value matters
+            if (pending.getAndSet(p) == -1) {
+                Thread {
+                    while (true) {
+                        val v = pending.get()
+                        MPVLib.setPropertyDouble("sub-scale", v / 100.0)
+                        if (pending.compareAndSet(v, -1))
+                            break
+                    }
+                }.start()
+            }
         }
         bar.progress = startPercent - 30
         label.text = String.format("%.2f×", startPercent / 100.0)
@@ -1466,8 +1481,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                 prefs.edit().putFloat("sub_scale", chosen / 100f).apply()
             }
             setNeutralButton(R.string.sub_size_reset) { _, _ ->
-                chosen = 100
-                prefs.edit().putFloat("sub_scale", 1f).apply()
+                chosen = SUB_SCALE_DEFAULT_PERCENT
+                prefs.edit().putFloat("sub_scale", SUB_SCALE_DEFAULT_PERCENT / 100f).apply()
             }
             setNegativeButton(R.string.dialog_cancel) { d, _ -> d.cancel() }
             setOnDismissListener {
@@ -1481,11 +1496,6 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
             create()
         }
-        // keep the picture visible while choosing: dialog on top, no dimming
-        dialog.window?.let {
-            it.setGravity(android.view.Gravity.TOP)
-            it.setDimAmount(0f)
-        }
         dialog.show()
     }
 
@@ -1497,7 +1507,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         getDefaultSharedPreferences(this).getBoolean("sub_adaptive", true)
 
     private fun userSubScale() =
-        getDefaultSharedPreferences(this).getFloat("sub_scale", 1f).toDouble()
+        getDefaultSharedPreferences(this).getFloat("sub_scale", SUB_SCALE_DEFAULT_PERCENT / 100f).toDouble()
 
     private fun refitSubtitle() {
         if (isFinishing || !subAdaptiveEnabled() || subPreviewActive)
@@ -1525,16 +1535,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
     }
 
-    private var audioOnlyMode = false
-
+    /** Same as the "background playback" menu entry: keep playing the sound and leave the screen. */
     private fun toggleAudioOnly() {
-        audioOnlyMode = !audioOnlyMode
-        MPVLib.setPropertyString("vid", if (audioOnlyMode) "no" else "auto")
-        Toast.makeText(
-            this,
-            if (audioOnlyMode) R.string.audio_only_on else R.string.audio_only_off,
-            Toast.LENGTH_SHORT
-        ).show()
+        backgroundPlayMode = "always"
+        player.paused = false
+        moveTaskToBack(true)
     }
 
     /** Switch between the normal and the wide PiP window (called from the PiP action). */
@@ -2430,6 +2435,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         private const val PIP_WIDE_ASPECT = 2.38
         // subtitle size multiplier while in the PiP window
         private const val PIP_SUB_BOOST = 1.8
+        // largest subtitle size used by default (mpv's own default text is small on phones)
+        private const val SUB_SCALE_DEFAULT_PERCENT = 160
         private const val PIP_SUB_BOOST_ADAPTIVE = 2.0
         // windows narrower than this fraction of the screen count as small (PiP)
         private const val SMALL_WINDOW_FRACTION = 0.8
