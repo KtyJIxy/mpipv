@@ -1,0 +1,132 @@
+name: Showcase
+
+# Builds the player for an x86_64 emulator, plays a generated sample video on it and records
+# pictures and short screen videos. Run it by hand (Actions tab, Showcase, Run workflow); the
+# files are in the run's artifacts and on the showcase-media branch.
+# Only a sample video is shown, nothing from a personal phone or library.
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [showcase]
+
+permissions:
+  contents: write # only used to publish the pictures to the showcase-media branch
+
+jobs:
+  showcase:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-java@v6
+        with:
+          java-version: '17'
+          distribution: temurin
+
+      - name: Build only for x86_64
+        run: sed -i 's/^v_ci_archs=.*/v_ci_archs="x86_64"/' buildscripts/include/ci.sh
+
+      - name: Export env vars
+        run: buildscripts/include/ci.sh export >>$GITHUB_ENV
+
+      - uses: actions/cache@v6
+        with:
+          path: gh-cache/
+          key: "x86_64-${{ env.CACHE_IDENTIFIER }}"
+          enableCrossOsArchive: true
+
+      - name: Install packages
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y autoconf pkgconf libtool ninja-build python3-pip gperf nasm ffmpeg bc
+          sudo pip3 install meson
+
+      - name: Download or build deps
+        run: |
+          mkdir -p "$CACHE_FOLDER"
+          buildscripts/include/ci.sh install
+        env:
+          CACHE_MODE: "folder"
+          CACHE_FOLDER: "${{ github.workspace }}/gh-cache"
+
+      - name: Build
+        run: buildscripts/include/ci.sh build
+        env:
+          DONT_BUILD_RELEASE: "1"
+
+      - name: Restore the sample video if it was made before
+        id: sample
+        uses: actions/cache@v6
+        with:
+          path: .github/showcase/sample.mkv
+          key: bbb-sample-mkv-v1
+
+      - name: Get the sample video (Big Buck Bunny, CC BY 3.0)
+        if: steps.sample.outputs.cache-hit != 'true'
+        run: |
+          set -euo pipefail
+          # Big Buck Bunny, (c) Blender Foundation, Creative Commons Attribution (peach.blender.org)
+          curl -fL --retry 3 -o "$RUNNER_TEMP/bbb.zip" \
+            https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4.zip
+          unzip -o -q "$RUNNER_TEMP/bbb.zip" -d "$RUNNER_TEMP/bbb"
+          BBB=$(ls "$RUNNER_TEMP"/bbb/*.mp4 | head -1)
+          python3 .github/showcase/make_srt.py .github/showcase/sample.srt
+          ffmpeg -loglevel error -ss 120 -i "$BBB" -i .github/showcase/sample.srt -t 100 \
+            -map 0:v -map 0:a -map 1:0 \
+            -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p \
+            -c:a aac -b:a 96k -c:s srt -metadata:s:s:0 language=eng \
+            .github/showcase/sample.mkv
+
+      - name: Allow hardware acceleration for the emulator
+        run: |
+          echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
+          sudo udevadm control --reload-rules
+          sudo udevadm trigger --name-match=kvm
+
+      - name: Record the app on an emulator
+        uses: reactivecircus/android-emulator-runner@v2
+        with:
+          api-level: 26
+          target: google_apis
+          arch: x86_64
+          profile: pixel_5
+          disable-animations: true
+          emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
+          script: bash .github/showcase/run.sh app/build/outputs/apk/default/debug/app-default-x86_64-debug.apk
+
+      - name: Make animated pictures
+        if: always()
+        run: |
+          cd showcase-out
+          for name in full pip; do
+            [ -f "$name.mp4" ] || continue
+            w=640; [ "$name" = pip ] && w=480
+            ffmpeg -loglevel error -y -i "$name.mp4" \
+              -vf "fps=10,scale=$w:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96[p];[b][p]paletteuse=dither=bayer:bayer_scale=4" \
+              "$name.gif"
+          done
+          ls -la
+
+      - uses: actions/upload-artifact@v7
+        if: always()
+        with:
+          name: showcase-${{ github.run_number }}
+          path: showcase-out/*
+          retention-days: 30
+          if-no-files-found: warn
+
+      - name: Publish to the showcase-media branch
+        if: always() && hashFiles('showcase-out/*.png') != ''
+        run: |
+          set -euo pipefail
+          mkdir -p "$RUNNER_TEMP/media"
+          cp showcase-out/*.png "$RUNNER_TEMP/media/"
+          cp showcase-out/*.gif showcase-out/logcat.txt showcase-out/diag.txt "$RUNNER_TEMP/media/" 2>/dev/null || true
+          cd "$RUNNER_TEMP/media"
+          git init -q -b showcase-media
+          git config user.name "github-actions"
+          git config user.email "github-actions@users.noreply.github.com"
+          git add -A
+          git commit -q -m "Showcase pictures from run ${GITHUB_RUN_NUMBER}"
+          git push -q -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" showcase-media
