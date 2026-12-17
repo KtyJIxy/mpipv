@@ -42,14 +42,16 @@ dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-
 wait_until 7
 shot a-start
 press 1170 540
-sleep 1.2
-shot controls
+sleep 0.8
 tap 905 1005
 sleep 1.5
 shot subtitle-menu
 log "subtitle-menu"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
+press 1170 540
+sleep 0.6
+shot controls
 for t in 16 20 24 28 32 36; do
   wait_until $t
   shot "t$(printf %02d $t)"
@@ -59,7 +61,7 @@ adb pull /sdcard/full.mp4 "$OUT/full.mp4" || true
 
 # Part 2: picture-in-picture, normal and wide
 press 1170 540
-sleep 1.2
+sleep 0.8
 tap 2045 55
 sleep 4
 adb shell "screenrecord --time-limit 40 /sdcard/pip.mp4" &
