@@ -65,18 +65,29 @@ jobs:
       - name: Get the sample video (Big Buck Bunny, CC BY 3.0)
         if: steps.sample.outputs.cache-hit != 'true'
         run: |
-          set -euo pipefail
+          set -uo pipefail
           # Big Buck Bunny, (c) Blender Foundation, Creative Commons Attribution (peach.blender.org)
-          curl -fL --retry 3 -o "$RUNNER_TEMP/bbb.zip" \
-            https://download.blender.org/demo/movies/BBB/bbb_sunflower_1080p_30fps_normal.mp4.zip
-          unzip -o -q "$RUNNER_TEMP/bbb.zip" -d "$RUNNER_TEMP/bbb"
-          BBB=$(ls "$RUNNER_TEMP"/bbb/*.mp4 | head -1)
+          SRC="$RUNNER_TEMP/bbb.mp4"
+          for url in \
+            https://download.blender.org/peach/bigbuckbunny_movies/big_buck_bunny_720p_h264.mov \
+            https://commondatastorage.googleapis.com/gtv-videos-bucket/sample/BigBuckBunny.mp4 \
+            https://archive.org/download/BigBuckBunny_124/Content/big_buck_bunny_720p_surround.mp4; do
+            if curl -fL --retry 2 -m 600 -o "$SRC" "$url"; then echo "got $url"; break; fi
+            rm -f "$SRC"
+          done
           python3 .github/showcase/make_srt.py .github/showcase/sample.srt
-          ffmpeg -loglevel error -ss 120 -i "$BBB" -i .github/showcase/sample.srt -t 100 \
-            -map 0:v -map 0:a -map 1:0 \
+          if [ -s "$SRC" ]; then
+            INPUT=(-ss 120 -i "$SRC")
+          else
+            echo "no download worked, using a generated test picture"
+            INPUT=(-f lavfi -i "testsrc2=size=1280x720:rate=30" -f lavfi -i "sine=frequency=330")
+          fi
+          if [ -s "$SRC" ]; then MAPS=(-map 0:v -map 0:a -map 1:0); else MAPS=(-map 0:v -map 1:a -map 2:0); fi
+          ffmpeg -loglevel error "${INPUT[@]}" -i .github/showcase/sample.srt -t 100 "${MAPS[@]}" \
             -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p \
             -c:a aac -b:a 96k -c:s srt -metadata:s:s:0 language=eng \
             .github/showcase/sample.mkv
+          ls -la .github/showcase
 
       - name: Allow hardware acceleration for the emulator
         run: |
