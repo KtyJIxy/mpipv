@@ -80,15 +80,13 @@ log "pip-wide"
 wait "$REC" 2>/dev/null || true
 adb pull /sdcard/pip.mp4 "$OUT/pip.mp4" || true
 
-# Part 3: back to the app, the start screen with the recent list (portrait)
-adb shell am start -n $PKG/is.xyz.mpv.MainActivity >/dev/null
-sleep 2
-adb shell am start -n $PKG/is.xyz.mpv.MPVActivity >/dev/null || true
-sleep 3
-adb shell input keyevent KEYCODE_BACK
-sleep 2
+# Part 3: the start screen with the recent list (portrait). The progress and a picture of the
+# video were saved when the player left the screen.
+adb shell am force-stop $PKG
 adb shell settings put system user_rotation 0
-sleep 3
+sleep 2
+adb shell am start -n $PKG/is.xyz.mpv.MainActivity >/dev/null
+sleep 5
 shot start-screen
 adb logcat -d -t 600 > "$OUT/logcat.txt" || true
 ls -la "$OUT"
