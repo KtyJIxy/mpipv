@@ -66,7 +66,7 @@ jobs:
         uses: actions/cache@v6
         with:
           path: .github/showcase/sample.mkv
-          key: bbb-sample-mkv-v1
+          key: bbb-sample-mkv-v2
 
       - name: Get the sample video (Big Buck Bunny, CC BY 3.0)
         if: steps.sample.outputs.cache-hit != 'true'
@@ -91,7 +91,7 @@ jobs:
           if [ -s "$SRC" ]; then MAPS=(-map 0:v -map 0:a -map 1:0); else MAPS=(-map 0:v -map 1:a -map 2:0); fi
           ffmpeg -loglevel error "${INPUT[@]}" -i .github/showcase/sample.srt -t 100 "${MAPS[@]}" \
             -vf scale=1280:720 -c:v libx264 -preset veryfast -crf 26 -pix_fmt yuv420p \
-            -c:a aac -b:a 96k -c:s srt -metadata:s:s:0 language=eng \
+            -c:a aac -b:a 96k -c:s srt -metadata:s:s:0 language=eng -disposition:s:0 default \
             .github/showcase/sample.mkv
           ls -la .github/showcase
 

@@ -33,27 +33,35 @@ adb logcat -c
 adb shell am start -W -a android.intent.action.VIEW -d "file://$VID" -t video/x-matroska \
   -n $PKG/is.xyz.mpv.MPVActivity
 T0=$(date +%s)
-adb shell "screenrecord --time-limit 40 /sdcard/full.mp4" &
+adb shell "screenrecord --time-limit 45 /sdcard/full.mp4" &
 REC=$!
-for t in 4 7 10 14 18 22 26; do
-  while [ $(( $(date +%s) - T0 )) -lt $t ]; do sleep 0.5; done
-  shot "t$(printf %02d $t)"
-done
-tap 1170 540
-sleep 1.5
+press() { adb shell input swipe "$1" "$2" "$1" "$2" 90; }   # a plain tap that lasts a moment
+wait_until() { while [ $(( $(date +%s) - T0 )) -lt "$1" ]; do sleep 0.5; done; }
+dump_ui() { adb shell uiautomator dump /sdcard/ui.xml >/dev/null 2>&1; adb exec-out cat /sdcard/ui.xml > "$OUT/$1.xml.txt" 2>/dev/null || true; }
+
+wait_until 7
+shot a-start
+press 1170 540
+sleep 1.2
 shot controls
+dump_ui ui-controls
 tapfind "cycleSubsBtn"
 sleep 1.5
 shot subtitle-menu
+dump_ui ui-menu
 log "subtitle-menu"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
+for t in 16 20 24 28 32 36; do
+  wait_until $t
+  shot "t$(printf %02d $t)"
+done
 wait "$REC" 2>/dev/null || true
 adb pull /sdcard/full.mp4 "$OUT/full.mp4" || true
 
 # Part 2: picture-in-picture, normal and wide
-tap 1170 540
-sleep 1
+press 1170 540
+sleep 1.2
 tapfind "topPiPBtn"
 sleep 4
 adb shell "screenrecord --time-limit 40 /sdcard/pip.mp4" &
