@@ -10,7 +10,7 @@ VID=/sdcard/Movies/Sample/sample.mkv
 mkdir -p "$OUT"
 
 shot() { adb exec-out screencap -p > "$OUT/$1.png"; }
-tap() { adb shell input tap "$1" "$2"; }
+tap() { adb shell input swipe "$1" "$2" "$1" "$2" 90; }
 tapfind() { # tap the element matching $1, if present
   local p; p=$(python3 $H "$1") && tap $p || echo "not found: $1" >> "$OUT/diag.txt"
 }
