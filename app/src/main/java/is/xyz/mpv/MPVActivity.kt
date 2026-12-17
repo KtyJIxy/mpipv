@@ -351,7 +351,12 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (!getDefaultSharedPreferences(this).getBoolean("save_position", true))
             return 0
         val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return 0
-        val e = RecentVideos.load(this).firstOrNull { it.path == key } ?: return 0
+        var e = RecentVideos.load(this).firstOrNull { it.path == key }
+        if (e == null) {
+            // opened from a file manager or another app: put it in the Recent list too
+            RecentVideos.add(this, key)
+            e = RecentVideos.load(this).firstOrNull { it.path == key } ?: return 0
+        }
         resumeSettings = e.settings
         e.settings?.subs?.let { externalSubs.addAll(it) }
         return if (e.pos > 5 && e.pos < e.dur - 15) e.pos else 0
