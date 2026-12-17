@@ -1,0 +1,37 @@
+Performing Streamed Install
+Success
+.github/showcase/sample.mkv: 1 file pushed, 0 skipped. 190.9 MB/s (9509486 bytes in 0.048s)
+failed to clear the 'main' log
+Starting: Intent { act=android.intent.action.VIEW dat=file:///sdcard/Movies/Sample/sample.mkv typ=video/x-matroska cmp=io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity }
+Status: ok
+Activity: io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity
+ThisTime: 1107
+TotalTime: 1107
+WaitTime: 1156
+Complete
+/sdcard/full.mp4: 1 file pulled, 0 skipped. 48.7 MB/s (5891236 bytes in 0.115s)
+/sdcard/pip.mp4: 1 file pulled, 0 skipped. 74.9 MB/s (7565576 bytes in 0.096s)
+Warning: Activity not started, its current task has been brought to the front
+total 32612
+drwxr-xr-x  2 runner runner    4096 Dec 17 01:31 .
+drwxr-xr-x 14 runner runner    4096 Dec 17 01:27 ..
+-rw-r--r--  1 runner runner 1554655 Dec 17 01:30 a-start.png
+-rw-r--r--  1 runner runner     500 Dec 17 01:27 apks.txt
+-rw-r--r--  1 runner runner 1841130 Dec 17 01:30 controls.png
+-rw-r--r--  1 runner runner     361 Dec 17 01:31 diag.txt
+-rw-r--r--  1 runner runner 5891236 Dec 17 01:30 full.mp4
+-rw-r--r--  1 runner runner   66135 Dec 17 01:31 logcat.txt
+-rw-r--r--  1 runner runner  649445 Dec 17 01:30 pip-a.png
+-rw-r--r--  1 runner runner  712155 Dec 17 01:31 pip-b.png
+-rw-r--r--  1 runner runner  751248 Dec 17 01:31 pip-wide-a.png
+-rw-r--r--  1 runner runner  673249 Dec 17 01:31 pip-wide-b.png
+-rw-r--r--  1 runner runner 7565576 Dec 17 01:31 pip.mp4
+-rw-r--r--  1 runner runner     687 Dec 17 01:31 run.log
+-rw-r--r--  1 runner runner  145521 Dec 17 01:31 start-screen.png
+-rw-r--r--  1 runner runner  728434 Dec 17 01:30 subtitle-menu.png
+-rw-r--r--  1 runner runner 2159931 Dec 17 01:30 t16.png
+-rw-r--r--  1 runner runner 2172766 Dec 17 01:30 t20.png
+-rw-r--r--  1 runner runner 2139137 Dec 17 01:30 t24.png
+-rw-r--r--  1 runner runner 2034323 Dec 17 01:30 t28.png
+-rw-r--r--  1 runner runner 2114857 Dec 17 01:30 t32.png
+-rw-r--r--  1 runner runner 2137561 Dec 17 01:30 t36.png

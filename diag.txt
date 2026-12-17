@@ -1,0 +1,6 @@
+== subtitle-menu
+    mResumedActivity: ActivityRecord{dc9a586 u0 io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity t6}
+== pip
+    mResumedActivity: ActivityRecord{cf8820e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}
+== pip-wide
+    mResumedActivity: ActivityRecord{cf8820e u0 com.google.android.apps.nexuslauncher/.NexusLauncherActivity t5}

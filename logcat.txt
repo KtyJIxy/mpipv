@@ -1,0 +1,621 @@
+--------- beginning of main
+12-17 01:31:29.626  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:29.643  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.645  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:29.646  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.673  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:29.685  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.734  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:29.763  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.781  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:29.784  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.796  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:29.824  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.842  2152  6048 I Vision  : Requesting optional module download of ocr.
+12-17 01:31:29.843  2152  6048 I Vision  : Checking for download completion for 170608 -- ocr
+12-17 01:31:29.855  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.856  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:29.867  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.879  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:29.896  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.913  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:29.921  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.934  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:29.965  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:29.969  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:29.990  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.000  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:30.005  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.023  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.034  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.060  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:30.062  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.087  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.096  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.131  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:30.157  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.168  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.183  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.221  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:30.245  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.246  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.251  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.255  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:30.288  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.302  2152  3130 I native  : flash-index.cc:1509 Flash index sort hb 131072 prefix-hits 577464 -> 569193 at 505.169ms
+12-17 01:31:30.316  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.353  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:30.381  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.382  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.389  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.452  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 4 lines
+12-17 01:31:30.457  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.470  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.479  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.515  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:30.520  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.524  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.536  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.564  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.587  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.596  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.602  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:30.631  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.661  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.661  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.668  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:30.692  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.723  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.729  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.816  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 5 lines
+12-17 01:31:30.820  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.830  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.836  1636  1660 E memtrack: Couldn't load memtrack module
+12-17 01:31:30.836  1636  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-17 01:31:30.851  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.881  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:30.882  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.912  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.913  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.945  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:30.947  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:30.970  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:30.983  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.011  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.011  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.013  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.025  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.043  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.053  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.077  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.078  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.097  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.116  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.146  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.154  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.169  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.175  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.215  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:31.241  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.249  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.271  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.273  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:31.279  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.291  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.309  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.338  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.342  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.348  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.375  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.401  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.408  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.420  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.435  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.468  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:31.473  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.475  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.476  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.539  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 4 lines
+12-17 01:31:31.561  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.564  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.590  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.596  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:31.600  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.627  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.628  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.656  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.657  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.668  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.684  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.718  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.723  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.725  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.752  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.783  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:31.784  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.806  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.817  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.850  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:31.898  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.907  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.936  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.937  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:31.952  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:31.955  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:31.986  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.013  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.017  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.089  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 5 lines
+12-17 01:31:32.095  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.099  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.130  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.172  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:32.178  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.188  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.213  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.242  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:32.276  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.277  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.302  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.305  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:32.310  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.328  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.348  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.383  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:32.386  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.402  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.416  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.451  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:32.485  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.504  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.519  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.524  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:32.536  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.550  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.571  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.613  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 3 lines
+12-17 01:31:32.643  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.654  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.676  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.685  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:32.694  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.699  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.727  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.763  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:32.775  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.802  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.809  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.840  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:32.844  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.849  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.852  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.883  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:32.906  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.909  2152  3130 I Icing   : Indexing done com.google.android.gms-apps
+12-17 01:31:32.911  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.912  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.944  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:32.948  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:32.990  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:33.001  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.027  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:33.046  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.076  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:33.081  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.086  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:33.086  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.117  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 1 line
+12-17 01:31:33.152  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.153  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:33.153  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.216  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 5 lines
+12-17 01:31:33.244  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.263  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:33.277  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.289  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:33.320  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.335  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:33.351  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.355  1399  1399 I chatty  : uid=1000(system) /system/bin/surfaceflinger identical 2 lines
+12-17 01:31:33.388  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.401  1399  1423 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:33.418  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.420  1399  1399 D EGL_emulation: eglMakeCurrent: 0x7f3ef4847280: ver 3 0 (tinfo 0x7f3ef482e840)
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 4
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 5
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 6
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 7
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 8
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 9
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 10
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 11
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 12
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 13
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 14
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 15
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 16
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 17
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 18
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 19
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 20
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 21
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 22
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 23
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 24
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 25
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 26
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 27
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 28
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 29
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 30
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 31
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 32
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 33
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 34
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 35
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 36
+12-17 01:31:33.423  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 37
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 38
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 39
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 40
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 41
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 42
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 43
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 44
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 45
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 46
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 47
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 48
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 49
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 50
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 51
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 52
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 53
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 54
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 55
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 56
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 57
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 58
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 59
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 60
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 61
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 62
+12-17 01:31:33.424  1550  1574 W GraphicBufferSource: releasing an unpopulated slot: 63
+12-17 01:31:33.518  5429  5429 D MPEG4Writer: Video track stopping. Stop source
+12-17 01:31:33.520  5429  5442 I MPEG4Writer: Received total/0-length (565/0) buffers and encoded 565 frames. - Video
+12-17 01:31:33.523  5429  5429 D MPEG4Writer: Video track source stopping
+12-17 01:31:33.523  5429  5429 D MPEG4Writer: Video track source stopped
+12-17 01:31:33.523  5429  5429 D MPEG4Writer: Video track stopped. Stop source
+12-17 01:31:33.523  5429  5429 D MPEG4Writer: Stopping writer thread
+12-17 01:31:33.523  5429  5441 D MPEG4Writer: 0 chunks are written in the last batch
+12-17 01:31:33.527  5429  5429 D MPEG4Writer: Writer thread stopped
+12-17 01:31:33.528  5429  5429 I MPEG4Writer: The mp4 file will not be streamable.
+12-17 01:31:33.535  5429  5429 D MPEG4Writer: Video track stopping. Stop source
+12-17 01:31:33.560  2457  2457 D MediaScannerReceiver: action: android.intent.action.MEDIA_SCANNER_SCAN_FILE path: /storage/emulated/0/pip.mp4
+12-17 01:31:33.566  5429  5429 D ScreenRecord: success
+--------- beginning of system
+12-17 01:31:24.315  2589  2782 I chatty  : uid=10030(u0_a30) UserFacing1 expire 2 lines
+12-17 01:31:29.365  2589  2782 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-17 01:31:33.715  1636  1970 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity} from uid 0
+12-17 01:31:33.720  4596  4596 V mpv     : onNewIntent(Intent { flg=0x10000000 cmp=io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity })
+12-17 01:31:33.747  1636  3310 W WindowManager: Ignoring move of always-on-top stack=com.android.server.wm.DisplayContent$TaskStackContainers@ceaf133 to bottom
+12-17 01:31:33.763  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:33.766  2589  2829 D EGL_emulation: eglMakeCurrent: 0xc9b2dd80: ver 3 0 (tinfo 0xdafdf970)
+12-17 01:31:33.770  2532  2683 D EGL_emulation: eglMakeCurrent: 0x7c42de7daf00: ver 3 0 (tinfo 0x7c42d6b1a4e0)
+12-17 01:31:33.790  1636  4313 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-17 01:31:33.816  1636  1729 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-17 01:31:33.816  1636  1729 I InputReader: Device reconfigured: id=0, name='qwerty2', size 1080x2340, orientation 1, mode 1, display id 0
+12-17 01:31:33.816  1636  4313 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.10}
+12-17 01:31:33.818  1636  4313 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w802dp h368dp 440dpi nrml long land finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 2208, 1080) s.10} for displayId=0
+12-17 01:31:33.848  1383  4672 W audio_hw_generic: Hardware backing HAL too slow, could only write 0 of 720 frames
+12-17 01:31:33.864  1781  6111 I zygote64: Deoptimizing android.os.Parcelable[] cht.a(android.os.Parcel, android.os.Parcelable$Creator) due to JIT inline cache
+12-17 01:31:33.938  2589  2782 E ContentStoreEUAS: Failed to commit the deferred actions
+12-17 01:31:33.939  1806  1806 D EGL_emulation: eglCreateContext: 0x7c42d2cceec0: maj 3 min 0 rcv 3
+12-17 01:31:33.962  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d2cceec0: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:33.984  1399  1399 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-17 01:31:33.985  1399  1399 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-17 01:31:34.030  4596  4631 V mpv     : [cplayer:v] Starting screenshot: '/data/user/0/io.github.ktyjixy.mpipv/cache/thumbs/ea88b60a.jpg'
+12-17 01:31:34.030  4596  4631 V mpv     : [screenshot:v] input: 1280x720 [0:0] rgb0 rgb/bt.709/srgb/full/display CL=mpeg1/jpeg A=none
+12-17 01:31:34.035  4596  4631 V mpv     : [cplayer:warn] Audio device underrun detected.
+12-17 01:31:34.042  4596  4631 V mpv     : [cplayer:v] restarting audio after underrun
+12-17 01:31:34.043  4596  4631 V mpv     : [screenshot:v] converted: 1280x720 yuv444p bt.601/bt.709/srgb/full/display CL=mpeg1/jpeg crop=1280x720+0+0 A=none
+12-17 01:31:34.049  4596  4631 V mpv     : [ffmpeg:v] swscaler: Lanczos scaler, from rgba to yuv444p using MMXEXT
+12-17 01:31:34.052  2589  2755 I PBSessionCacheImpl: Deleted sessionId[86694187236] from persistence.
+12-17 01:31:34.060  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 11636736
+12-17 01:31:34.063  4596  4631 V mpv     : [screenshot:v] Using encoder mjpeg
+12-17 01:31:34.087  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d2cceec0: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:34.120  4596  4631 V mpv     : [cplayer:info] Screenshot: '/data/user/0/io.github.ktyjixy.mpipv/cache/thumbs/ea88b60a.jpg'
+12-17 01:31:34.126  2589  2589 W SearchService: Abort, client detached.
+12-17 01:31:34.126  2589  2589 I chatty  : uid=10030(u0_a30) com.google.android.googlequicksearchbox:search identical 1 line
+12-17 01:31:34.126  2589  2589 W SearchService: Abort, client detached.
+12-17 01:31:34.144  4596  4631 V mpv     : [cplayer:info] Saving state.
+12-17 01:31:34.148  4596  4631 V mpv     : [cplayer:v] Set property: pause=true -> 1
+12-17 01:31:34.153  2589  2595 I zygote  : Do full code cache collection, code=503KB, data=346KB
+12-17 01:31:34.153  2589  2595 I zygote  : After code cache collection, code=482KB, data=305KB
+12-17 01:31:34.156  4596  4596 V mpv     : onPiPModeChanged(false)
+12-17 01:31:34.191  4596  4596 V mpv     : mpv_get_property(track-list/0/lang) format 1 was unavailable
+12-17 01:31:34.191  4596  4596 V mpv     : mpv_get_property(track-list/0/title) format 1 was unavailable
+12-17 01:31:34.191  4596  4596 V mpv     : mpv_get_property(track-list/1/lang) format 1 was unavailable
+12-17 01:31:34.191  4596  4596 V mpv     : mpv_get_property(track-list/1/title) format 1 was unavailable
+12-17 01:31:34.191  4596  4596 V mpv     : mpv_get_property(track-list/2/title) format 1 was unavailable
+12-17 01:31:34.295  1399  1399 D SurfaceFlinger: duplicate layer name: changing io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity to io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity#1
+12-17 01:31:34.304  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 11636736
+12-17 01:31:34.316  4596  4633 D EGL_emulation: eglMakeCurrent: 0x7c42d2703420: ver 3 0 (tinfo 0x7c42d26a34a0)
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Resize: 707x297
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Window size: 707x297 (Borders: l=0 t=0 r=0 b=0)
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video source: 1280x720 (1:1)
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video display: (0, 0) 1280x720 -> (89, 0) 528x297
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video scale: 0.412500/0.412500
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] OSD borders: l=89 t=0 r=90 b=0
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video borders: l=89 t=0 r=90 b=0
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Reported display depth: 8
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Resize: 2340x1080
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Window size: 2340x1080 (Borders: l=0 t=0 r=0 b=0)
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video source: 1280x720 (1:1)
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video display: (0, 0) 1280x720 -> (210, 0) 1920x1080
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] Video scale: 1.500000/1.500000
+12-17 01:31:34.318  4596  4631 V mpv     : [vo/gpu:v] OSD borders: l=210 t=0 r=210 b=0
+12-17 01:31:34.319  4596  4631 V mpv     : [vo/gpu:v] Video borders: l=210 t=0 r=210 b=0
+12-17 01:31:34.329  4596  4602 I zygote64: Compiler allocated 6MB to compile void android.view.ViewRootImpl.performTraversals()
+12-17 01:31:34.335  4596  4631 V mpv     : [vo/gpu:v] Reported display depth: 8
+12-17 01:31:34.336  4596  4631 V mpv     : [cplayer:v] Set property: android-surface-size="2340x1080" -> 1
+12-17 01:31:34.338  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:34.346  4596  4633 D EGL_emulation: eglMakeCurrent: 0x7c42d2703420: ver 3 0 (tinfo 0x7c42d26a34a0)
+12-17 01:31:34.348  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:34.385  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:34.409  4596  4631 V mpv     : [cplayer:v] Set property: sub-ass-override="scale" -> 1
+12-17 01:31:34.409  4596  4631 V mpv     : [cplayer:v] Set property: sub-scale=1.220000 -> 1
+12-17 01:31:34.426  4596  4631 V mpv     : [cplayer:v] Set property: sub-ass-override="scale" -> 1
+12-17 01:31:34.426  4596  4631 V mpv     : [cplayer:v] Set property: sub-scale=1.220000 -> 1
+12-17 01:31:34.453  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:34.494  1806  1806 D EGL_emulation: eglCreateContext: 0x7c42d45d5ee0: maj 3 min 0 rcv 3
+12-17 01:31:34.500  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d45d5ee0: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:34.522  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:34.524  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d45d5ee0: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:34.622  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:34.658  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 573440
+12-17 01:31:34.692  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:34.698  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 573440
+12-17 01:31:34.707  1806  1806 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-17 01:31:34.707  1806  1806 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-17 01:31:34.719  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 618496
+12-17 01:31:34.727  1806  1806 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-17 01:31:34.727  1806  1806 W StaticLayout: maxLineHeight should not be -1.  maxLines:1 lineCount:1
+12-17 01:31:34.731  1806  1806 D StatusBar: disable<e i a s b h r c s q >
+12-17 01:31:34.746  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:34.752  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 618496
+12-17 01:31:34.764  1636  1708 I WindowManager: Screen frozen for +1s3ms due to Window{433ad55 u0 StatusBar}
+12-17 01:31:34.794  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:34.799  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 573440
+12-17 01:31:34.833  1399  1399 D SurfaceFlinger: duplicate layer name: changing BlackSurface to BlackSurface#1
+12-17 01:31:34.868  1399  1399 D SurfaceFlinger: duplicate layer name: changing BlackSurface to BlackSurface#2
+12-17 01:31:34.878  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:34.940  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 618496
+12-17 01:31:35.312  1636  1660 E memtrack: Couldn't load memtrack module
+12-17 01:31:35.312  1636  1660 W android.os.Debug: failed to get memory consumption info: -1
+12-17 01:31:35.675  1390  1409 D hwcomposer: hw_composer sent 30 syncs in 104s
+12-17 01:31:36.832  1636  1767 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-17 01:31:36.887  1636  1668 I zygote64: Explicit concurrent copying GC freed 10533(1114KB) AllocSpace objects, 2(40KB) LOS objects, 42% free, 7MB/13MB, paused 524us total 16.122ms
+12-17 01:31:37.203  1383  1383 W audio_hw_generic: Not supplying enough data to HAL, expected position 9108414 , only wrote 4554720
+12-17 01:31:37.865  6115  6115 D AndroidRuntime: >>>>>> START com.android.internal.os.RuntimeInit uid 0 <<<<<<
+12-17 01:31:37.897  6115  6115 W app_process: Unexpected CPU variant for X86 using defaults: x86_64
+12-17 01:31:37.907  6115  6115 D AndroidRuntime: Calling main entry com.android.commands.input.Input
+12-17 01:31:37.907  6115  6115 I Input   : injectKeyEvent: KeyEvent { action=ACTION_DOWN, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=168672, downTime=168672, deviceId=-1, source=0x101 }
+12-17 01:31:37.910  4596  4596 D mpv     : Unmapped non-printable key 4
+12-17 01:31:37.912  6115  6115 I Input   : injectKeyEvent: KeyEvent { action=ACTION_UP, keyCode=KEYCODE_BACK, scanCode=0, metaState=0, flags=0x0, repeatCount=0, eventTime=168672, downTime=168672, deviceId=-1, source=0x101 }
+12-17 01:31:37.912  1636  1662 D AutofillManagerService: onBackKeyPressed()
+12-17 01:31:37.913  4596  4596 D mpv     : Unmapped non-printable key 4
+12-17 01:31:37.952  4596  4631 V mpv     : [cplayer:v] Starting screenshot: '/data/user/0/io.github.ktyjixy.mpipv/cache/thumbs/ea88b60a.jpg'
+12-17 01:31:37.953  4596  4631 V mpv     : [screenshot:v] input: 1280x720 [0:0] rgb0 rgb/bt.709/srgb/full/display CL=mpeg1/jpeg A=none
+12-17 01:31:37.953  4596  4631 V mpv     : [screenshot:v] converted: 1280x720 yuv444p bt.601/bt.709/srgb/full/display CL=mpeg1/jpeg crop=1280x720+0+0 A=none
+12-17 01:31:37.953  4596  4631 V mpv     : [ffmpeg:v] swscaler: Lanczos scaler, from rgba to yuv444p using MMXEXT
+12-17 01:31:37.956  4596  4631 V mpv     : [screenshot:v] Using encoder mjpeg
+12-17 01:31:37.960  2152  3130 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-17 01:31:37.961  4596  4631 V mpv     : [cplayer:info] Screenshot: '/data/user/0/io.github.ktyjixy.mpipv/cache/thumbs/ea88b60a.jpg'
+12-17 01:31:37.965  6115  6115 D AndroidRuntime: Shutting down VM
+12-17 01:31:38.024  4596  4631 V mpv     : [cplayer:v] Starting screenshot: '/data/user/0/io.github.ktyjixy.mpipv/cache/thumbs/ea88b60a.jpg'
+12-17 01:31:38.024  4596  4631 V mpv     : [screenshot:v] input: 1280x720 [0:0] rgb0 rgb/bt.709/srgb/full/display CL=mpeg1/jpeg A=none
+12-17 01:31:38.024  4596  4631 V mpv     : [screenshot:v] converted: 1280x720 yuv444p bt.601/bt.709/srgb/full/display CL=mpeg1/jpeg crop=1280x720+0+0 A=none
+12-17 01:31:38.024  4596  4631 V mpv     : [ffmpeg:v] swscaler: Lanczos scaler, from rgba to yuv444p using MMXEXT
+12-17 01:31:38.028  4596  4631 V mpv     : [screenshot:v] Using encoder mjpeg
+12-17 01:31:38.032  4596  4631 V mpv     : [cplayer:info] Screenshot: '/data/user/0/io.github.ktyjixy.mpipv/cache/thumbs/ea88b60a.jpg'
+12-17 01:31:38.034  4596  4631 V mpv     : [cplayer:info] Saving state.
+12-17 01:31:38.035  4596  4631 V mpv     : [cplayer:v] EOF code: 4
+12-17 01:31:38.037  4596  4631 V mpv     : event: audio-reconfig
+12-17 01:31:38.040  4596  4631 V mpv     : event: video-reconfig
+12-17 01:31:38.046  4596  4631 V mpv     : mpv_get_property(current-tracks/audio/selected) format 3 was unavailable
+12-17 01:31:38.046  4596  4631 V mpv     : event: end-file
+12-17 01:31:38.048  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.057  4596  4631 V mpv     : event: shutdown
+12-17 01:31:38.057  4596  4631 V mpv     : mpv_get_property(duration) format 5 was unavailable
+12-17 01:31:38.060  4596  4631 V mpv     : mpv_get_property(metadata/by-key/Artist) format 1 was unavailable
+12-17 01:31:38.060  4596  4631 V mpv     : mpv_get_property(metadata/by-key/Album) format 1 was unavailable
+12-17 01:31:38.060  4596  4631 V mpv     : mpv_get_property(current-tracks/audio/selected) format 3 was unavailable
+12-17 01:31:38.061  4596  4631 V mpv     : [cplayer:v] finished playback, success (reason 2)
+12-17 01:31:38.061  4596  4631 V mpv     : [cplayer:v] Running hook: ytdl_hook/on_after_end_file
+12-17 01:31:38.066  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.081  1636  2010 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-17 01:31:38.099  1636  2010 I ActivityManager: Config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.11}
+12-17 01:31:38.100  1636  2010 I ActivityManager: Override config changes=480 {1.0 310mcc260mnc [en_US] ldltr sw392dp w392dp h778dp 440dpi nrml long port finger -keyb/v/h -nav/h appBounds=Rect(0, 0 - 1080, 2208) s.11} for displayId=0
+12-17 01:31:38.144  1636  1662 W Looper  : Dispatch took 102ms on android.ui, h=Handler (com.android.server.am.ActivityManagerService$UiHandler) {958c9ee} cb=null msg=31
+12-17 01:31:38.147  1636  1729 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-17 01:31:38.147  1636  1729 I InputReader: Device reconfigured: id=0, name='qwerty2', size 1080x2340, orientation 0, mode 1, display id 0
+12-17 01:31:38.153  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.159  1389  1389 I chatty  : uid=1000(system) allocator@2.0-s identical 1 line
+12-17 01:31:38.160  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.163  2589  2829 D EGL_emulation: eglMakeCurrent: 0xc9b2dd80: ver 3 0 (tinfo 0xdafdf970)
+12-17 01:31:38.172  1399  1399 D SurfaceFlinger: duplicate layer name: changing com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity to com.google.android.apps.nexuslauncher/com.google.android.apps.nexuslauncher.NexusLauncherActivity#1
+12-17 01:31:38.176  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.178  1389  1389 I chatty  : uid=1000(system) allocator@2.0-s identical 2 lines
+12-17 01:31:38.198  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.199  2589  2829 D EGL_emulation: eglMakeCurrent: 0xc9b2dd80: ver 3 0 (tinfo 0xdafdf970)
+12-17 01:31:38.202  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.203  2532  2683 D EGL_emulation: eglMakeCurrent: 0x7c42de7daf00: ver 3 0 (tinfo 0x7c42d6b1a4e0)
+12-17 01:31:38.204  2589  2829 D EGL_emulation: eglMakeCurrent: 0xc9b2dd80: ver 3 0 (tinfo 0xdafdf970)
+12-17 01:31:38.215  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.239  2589  2589 W SessionLifecycleManager: Handover failed. Creating new session controller.
+12-17 01:31:38.251  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.266  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 573440
+12-17 01:31:38.279  4596  4596 W mpv     : detaching surface
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] Resize: 2340x1080
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] Window size: 2340x1080 (Borders: l=0 t=0 r=0 b=0)
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] Video source: 1280x720 (1:1)
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] Video display: (0, 0) 1280x720 -> (210, 0) 1920x1080
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] Video scale: 1.500000/1.500000
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] OSD borders: l=210 t=0 r=210 b=0
+12-17 01:31:38.286  4596  4631 V mpv     : [vo/gpu:v] Video borders: l=210 t=0 r=210 b=0
+12-17 01:31:38.286  1636  1708 I WindowManager: Failed to capture screenshot of Token{aee7e47 ActivityRecord{dc9a586 u0 io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity t6 f}} appWin=Window{1060eca u0 io.github.ktyjixy.mpipv/is.xyz.mpv.MPVActivity} drawState=4
+12-17 01:31:38.288  1636  4304 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-17 01:31:38.296  2589  2589 I MicroDetectionWorker: #updateMicroDetector [detectionMode: [mDetectionMode: [1]]]
+12-17 01:31:38.296  2589  2589 I MicroDetectionWorker: #startMicroDetector [speakerMode: 0]
+12-17 01:31:38.297  2589  2589 I AudioController: Using mInputStreamFactoryBuilder
+12-17 01:31:38.301  4596  4631 V mpv     : [vo/gpu:v] Reported display depth: 8
+12-17 01:31:38.301  1636  1661 I ActivityManager: Killing 2262:com.google.android.deskclock/u0a67 (adj 906): empty #17
+12-17 01:31:38.306  2589  2781 I MicroRecognitionRunner: Starting detection.
+12-17 01:31:38.306  2589  2755 I MicrophoneInputStream: mic_starting com.google.android.apps.gsa.staticplugins.aa.c@ab69e60
+12-17 01:31:38.307  1636  1729 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-17 01:31:38.307  1510  6129 I AudioFlinger: AudioFlinger's thread 0xea883d80 tid=6129 ready to run
+12-17 01:31:38.314  1636  3285 W LocalDisplayAdapter: Unable to find color mode 0, ignoring request.
+12-17 01:31:38.317  1636  1729 I InputReader: Reconfiguring input devices.  changes=0x00000004
+12-17 01:31:38.318  4596  4631 V mpv     : event: video-reconfig
+12-17 01:31:38.318  4596  4631 V mpv     : [vo/null:v] Assuming 60.000004 FPS for display sync.
+12-17 01:31:38.318  2589  2755 I MicrophoneInputStream: mic_started com.google.android.apps.gsa.staticplugins.aa.c@ab69e60
+12-17 01:31:38.319  2589  2755 E ActivityThread: Failed to find provider info for com.google.android.apps.gsa.testing.ui.audio.recorded
+12-17 01:31:38.319  2589  2589 I MicroDetectionWorker: onReady
+12-17 01:31:38.320  2589  2755 I MicrophoneInputStream: mic_close com.google.android.apps.gsa.staticplugins.aa.c@ab69e60
+12-17 01:31:38.320  2589  2589 I MicroDetectionWorker: onReady
+12-17 01:31:38.325  4596  4631 V mpv     : event: video-reconfig
+12-17 01:31:38.325  4596  4631 V mpv     : event: video-reconfig
+12-17 01:31:38.325  4596  4631 V mpv     : mpv_get_property(current-tracks/audio/selected) format 3 was unavailable
+12-17 01:31:38.325  4596  4631 V mpv     : [vo/null:v] reconfig to 960x540 rgba rgb/bt.709/srgb/full/display CL=mpeg1/jpeg
+12-17 01:31:38.325  4596  4631 V mpv     : [cplayer:v] Set property: vo="null" -> 1
+12-17 01:31:38.325  4596  4631 V mpv     : [cplayer:v] Set property: force-window="no" -> 1
+12-17 01:31:38.327  2589  2781 I MicroRecognitionRunner: Detection finished
+12-17 01:31:38.327  2589  2781 W ErrorReporter: reportError [type: 211, code: 524300]: Error reading from input stream
+12-17 01:31:38.328  2589  2935 I MicroRecognitionRunner: Stopping hotword detection.
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: onFatalError, processing error from engine(4)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: com.google.android.apps.gsa.shared.speech.b.g: Error reading from input stream
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.a.a(SourceFile:28)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.staticplugins.recognizer.j.b.run(SourceFile:15)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at java.util.concurrent.Executors$RunnableAdapter.call(Executors.java:457)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at java.util.concurrent.FutureTask.run(FutureTask.java:266)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ax.run(SourceFile:14)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.bl.run(SourceFile:4)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor.runWorker(ThreadPoolExecutor.java:1162)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at java.util.concurrent.ThreadPoolExecutor$Worker.run(ThreadPoolExecutor.java:636)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at java.lang.Thread.run(Thread.java:764)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.shared.util.concurrent.a.ai.run(SourceFile:6)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: Caused by: com.google.android.apps.gsa.shared.exception.GsaIOException: Error code: 393238 | Buffer overflow, no available space.
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.Tee.f(SourceFile:103)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.au.read(SourceFile:2)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at java.io.InputStream.read(InputStream.java:101)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.ao.run(SourceFile:18)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	at com.google.android.apps.gsa.speech.audio.an.run(SourceFile:2)
+12-17 01:31:38.328  2589  2781 W ErrorProcessor: 	... 9 more
+12-17 01:31:38.328  2589  2781 I AudioController: internalShutdown
+12-17 01:31:38.329  2589  2589 I MicroDetector: Keeping mic open: false
+12-17 01:31:38.329  2589  2589 I MicroDetectionWorker: #onError(false)
+12-17 01:31:38.329  2589  2843 I DeviceStateChecker: DeviceStateChecker cancelled
+12-17 01:31:38.340  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:38.342  4596  4633 D EGL_emulation: eglMakeCurrent: 0x7c42d2703420: ver 3 0 (tinfo 0x7c42d26a34a0)
+12-17 01:31:38.362  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.384  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 573440
+12-17 01:31:38.385  4596  4596 V mpv     : Exiting.
+12-17 01:31:38.388  1636  4119 D MediaSessionService: Media button session is changed to null
+12-17 01:31:38.394  1636  4119 I MediaFocusControl:  AudioFocus  abandonAudioFocus() from uid/pid 10077/4596 clientId=android.media.AudioManager@5f9d801is.xyz.mpv.MPVActivity$$ExternalSyntheticLambda117@cf776a6
+12-17 01:31:38.420  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 286720
+12-17 01:31:38.424  1806  1806 D StatusBar: disable<e i a s b h r c s q >
+12-17 01:31:38.460  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:38.471  4596  4596 E mpv     : libmpv is not initialized
+12-17 01:31:38.472  1806  1814 I zygote64: Do full code cache collection, code=251KB, data=181KB
+12-17 01:31:38.473  1806  1814 I zygote64: After code cache collection, code=239KB, data=148KB
+12-17 01:31:38.514  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 286720
+12-17 01:31:38.557  1508  1508 I Zygote  : Process 4596 exited cleanly (1)
+12-17 01:31:38.560  1636  4119 I ActivityManager: Process io.github.ktyjixy.mpipv (pid 4596) has died: cch  CEM 
+12-17 01:31:38.562  1636  1668 W ActivityManager: setHasOverlayUi called on unknown pid: 4596
+12-17 01:31:38.585  1806  1806 D EGL_emulation: eglCreateContext: 0x7c42d3041340: maj 3 min 0 rcv 3
+12-17 01:31:38.585  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d3041340: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:38.590  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.616  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d3041340: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:38.770  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:38.773  2532  2683 W OpenGLRenderer: Incorrectly called buildLayer on View: ShortcutAndWidgetContainer, destroying layer...
+12-17 01:31:38.797  1806  1806 D EGL_emulation: eglCreateContext: 0x7c42d3041340: maj 3 min 0 rcv 3
+12-17 01:31:38.798  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d3041340: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:38.816  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 11636736
+12-17 01:31:38.818  1806  1806 D EGL_emulation: eglMakeCurrent: 0x7c42d3041340: ver 3 0 (tinfo 0x7c42d441b760)
+12-17 01:31:38.950  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 11636736
+12-17 01:31:38.972  1806  1806 I Choreographer: Skipped 38 frames!  The application may be doing too much work on its main thread.
+12-17 01:31:38.974  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:38.988  1636  1708 I WindowManager: Screen frozen for +946ms due to Window{f110db5 u0 com.android.systemui.ImageWallpaper}
+12-17 01:31:39.002  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 573440
+12-17 01:31:39.008  1399  1399 D SurfaceFlinger: duplicate layer name: changing BlackSurface to BlackSurface#1
+12-17 01:31:39.047  1399  1399 D SurfaceFlinger: duplicate layer name: changing BlackSurface to BlackSurface#1
+12-17 01:31:39.081  1399  1399 D SurfaceFlinger: duplicate layer name: changing BlackSurface to BlackSurface#2
+12-17 01:31:39.084  1806  2135 D EGL_emulation: eglMakeCurrent: 0x7c42d63466c0: ver 3 0 (tinfo 0x7c42d635d020)
+12-17 01:31:39.091  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 286720
+12-17 01:31:39.845  2152  6131 I Vision  : Requesting optional module download of ocr.
+12-17 01:31:39.846  2152  6131 I Vision  : Checking for download completion for 180611 -- ocr
+12-17 01:31:41.010  1636  4119 I ActivityManager: Force stopping io.github.ktyjixy.mpipv appid=10077 user=0: from pid 6134
+12-17 01:31:41.015  1938  1938 D CarrierSvcBindHelper: No carrier app for: 0
+12-17 01:31:41.099  1636  1668 I zygote64: Explicit concurrent copying GC freed 21188(3MB) AllocSpace objects, 4(80KB) LOS objects, 42% free, 7MB/13MB, paused 540us total 15.154ms
+12-17 01:31:41.345  2242  4057 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_STATUS_SMS_TIME_OUT
+12-17 01:31:41.345  2242  2242 I Dialer  : RetryPolicy - discarding deferred status: configuration_state=4
+12-17 01:31:41.347  2242  2242 I Dialer  : VvmTaskExecutor - no more tasks, stopping service if no task are added in 5000 millis
+12-17 01:31:41.348  2242  2242 I Dialer  : VvmTaskReceiver - task received
+12-17 01:31:41.348  2242  2242 I Dialer  : VvmTaskReceiver - TaskExecutor already running
+12-17 01:31:41.348  2242  2242 I Dialer  : Task.createTask - create task:com.android.voicemail.impl.ActivationTask
+12-17 01:31:41.348  2242  2242 I Dialer  : RetryPolicy - retry #2 for com.android.voicemail.impl.ActivationTask@bc75222 queued, executing in 5000
+12-17 01:31:41.348  2242  2242 I Dialer  : VvmTaskExecutor - com.android.voicemail.impl.ActivationTask@bc75222 added
+12-17 01:31:41.348  2242  2242 I Dialer  : VvmTaskExecutor - minimal wait time:5000
+12-17 01:31:41.348  2242  2242 I Dialer  : VvmTaskExecutor - sleep for 5000 millis
+12-17 01:31:41.470  1636  1767 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-17 01:31:42.709  2152  2158 I zygote64: Do partial code cache collection, code=1015KB, data=642KB
+12-17 01:31:42.710  2152  2158 I zygote64: After code cache collection, code=1011KB, data=638KB
+12-17 01:31:42.710  2152  2158 I zygote64: Increasing code cache capacity to 3MB
+12-17 01:31:43.018  2152  3130 I Icing   : Indexing done com.google.android.gms-apps
+12-17 01:31:43.048  1636  2450 I ActivityManager: START u0 {flg=0x10000000 cmp=io.github.ktyjixy.mpipv/is.xyz.mpv.MainActivity} from uid 0
+12-17 01:31:43.060  6145  6145 I zygote64: Late-enabling -Xcheck:jni
+12-17 01:31:43.065  1636  4341 I ActivityManager: Start proc 6145:io.github.ktyjixy.mpipv/u0a77 for activity io.github.ktyjixy.mpipv/is.xyz.mpv.MainActivity
+12-17 01:31:43.067  6145  6145 W zygote64: Unexpected CPU variant for X86 using defaults: x86_64
+12-17 01:31:43.096  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:43.130  2532  2683 D EGL_emulation: eglMakeCurrent: 0x7c42de7daf00: ver 3 0 (tinfo 0x7c42d6b1a4e0)
+12-17 01:31:43.136  2589  2829 D EGL_emulation: eglMakeCurrent: 0xc9b2dd80: ver 3 0 (tinfo 0xdafdf970)
+12-17 01:31:43.168  6145  6145 D AppCompatDelegate: Checking for metadata for AppLocalesMetadataHolderService : Service not found
+12-17 01:31:43.173  2589  2786 E ContentStoreEUAS: Failed to commit the deferred actions
+12-17 01:31:43.268  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:43.268  6145  6163 D OpenGLRenderer: HWUI GL Pipeline
+12-17 01:31:43.283  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:43.284  6145  6163 D         : HostConnection::get() New Host Connection established 0x7c42de4856a0, tid 6163
+12-17 01:31:43.285  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:43.285  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:43.286  6145  6163 I OpenGLRenderer: Initialized EGL, version 1.4
+12-17 01:31:43.286  6145  6163 D OpenGLRenderer: Swap behavior 1
+12-17 01:31:43.288  6145  6163 D EGL_emulation: eglCreateContext: 0x7c42dfdde180: maj 3 min 0 rcv 3
+12-17 01:31:43.291  6145  6163 D EGL_emulation: eglMakeCurrent: 0x7c42dfdde180: ver 3 0 (tinfo 0x7c42dfcbe6c0)
+12-17 01:31:43.334  6145  6163 D EGL_emulation: eglMakeCurrent: 0x7c42dfdde180: ver 3 0 (tinfo 0x7c42dfcbe6c0)
+12-17 01:31:43.710  1636  1668 I ActivityManager: Displayed io.github.ktyjixy.mpipv/is.xyz.mpv.MainActivity: +655ms
+12-17 01:31:43.759  1399  1399 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-17 01:31:43.759  1399  1399 W SurfaceFlinger: couldn't log to binary event log: overflow.
+12-17 01:31:43.842  2589  2755 I PBSessionCacheImpl: Deleted sessionId[86694187239] from persistence.
+12-17 01:31:43.854  2589  2589 W SearchService: Abort, client detached.
+12-17 01:31:43.885  1636  2561 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=3578 uid=10065 pkg=com.google.android.apps.photos
+12-17 01:31:43.887  1636  2450 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=3578 uid=10065 pkg=com.google.android.apps.photos
+12-17 01:31:43.854  2589  2589 I chatty  : uid=10030(u0_a30) com.google.android.googlequicksearchbox:search identical 1 line
+12-17 01:31:43.854  2589  2589 W SearchService: Abort, client detached.
+12-17 01:31:43.968  3578  6168 W FileSource: offset/length adjusted from 0/576460752303423487 to 0/7565576
+12-17 01:31:44.025  1636  4341 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=3578 uid=10065 pkg=com.google.android.apps.photos
+12-17 01:31:44.026  1636  2010 W ActivityManager: Background start not allowed: service Intent { cmp=com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService } to com.google.android.apps.photos/com.google.android.libraries.social.async.BackgroundTaskService from pid=3578 uid=10065 pkg=com.google.android.apps.photos
+12-17 01:31:44.697  1636  1664 E BatteryStatsService: modem info is invalid: ModemActivityInfo{ mTimestamp=0 mSleepTimeMs=0 mIdleTimeMs=0 mTxTimeMs[]=[0, 0, 0, 0, 0] mRxTimeMs=0 mEnergyUsed=0}
+12-17 01:31:46.353  2242  4057 I Dialer  : VvmTaskExecutor - executing task com.android.voicemail.impl.ActivationTask@bc75222
+12-17 01:31:46.353  2242  4057 I Dialer  : PreOMigrationHandler - ComponentInfo{com.android.phone/com.android.services.telephony.TelephonyConnectionService}, [e2f7d48dd2b5ca523e7313cf4ba0f6ea830b6281], UserHandle{0} already migrated
+12-17 01:31:46.366  2242  4057 I Dialer  : VvmActivationTask - VVM content provider configured - vvm_type_cvvm
+12-17 01:31:46.367  2242  4057 I Dialer  : OmtpVvmCarrierCfgHlpr - OmtpEvent:CONFIG_ACTIVATING
+12-17 01:31:46.376  2242  4057 I Dialer  : TelephonyMangerCompat.setVisualVoicemailSmsFilterSettings - using TelephonyManager
+12-17 01:31:46.378  2242  4057 I Dialer  : TelephonyMangerCompat.sendVisualVoicemailSms - using TelephonyManager
+12-17 01:31:46.561  1636  1767 E TaskPersister: File error accessing recents directory (directory doesn't exist?).
+12-17 01:31:48.022  2152  3130 I Icing   : Indexing com.google.android.gms-apps from com.google.android.gms
+12-17 01:31:48.023  2152  3130 I Icing   : Indexing done com.google.android.gms-apps
+12-17 01:31:48.085  1399  1426 E SurfaceFlinger: ro.sf.lcd_density must be defined as a build property
+12-17 01:31:48.089  1389  1389 D gralloc_ranchu: gralloc_alloc: Creating ashmem region of size 10108928
+12-17 01:31:48.090  6173  6173 D         : HostConnection::get() New Host Connection established 0x73405542f780, tid 6173
