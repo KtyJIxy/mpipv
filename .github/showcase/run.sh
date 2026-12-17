@@ -44,11 +44,9 @@ shot a-start
 press 1170 540
 sleep 1.2
 shot controls
-dump_ui ui-controls
 tap 905 1005
 sleep 1.5
 shot subtitle-menu
-dump_ui ui-menu
 log "subtitle-menu"
 adb shell input keyevent KEYCODE_BACK
 sleep 1
