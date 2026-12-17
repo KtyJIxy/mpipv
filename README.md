@@ -35,7 +35,7 @@ mPiPv is a Picture-in-Picture-centric video player for older Android phones, bui
 
 mPiPv is not available on F-Droid or Google Play. Download the APK from the [Releases page](https://github.com/KtyJIxy/mpipv/releases), copy it to your phone and open it. Android will ask you to allow installing apps from this source.
 
-Pick the file for your phone: most phones made in the last several years need the **arm64-v8a** one; older 32-bit phones need **armeabi-v7a**. If you are unsure, the universal file works on both but is larger. The app needs Android 6.0 or newer; Picture-in-Picture needs Android 8.0 or newer.
+Pick the file for your phone: most phones made in the last several years need the **arm64-v8a** one; older 32-bit phones need **armeabi-v7a**. The app needs Android 6.0 or newer; Picture-in-Picture needs Android 8.0 or newer.
 
 The APKs are not published through a store, so updates are not delivered automatically: install the newer file over the old one. If Android refuses because the signature differs (this can happen between test builds and releases), uninstall the old version first.
 
