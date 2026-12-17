@@ -45,7 +45,7 @@ press 1170 540
 sleep 1.2
 shot controls
 dump_ui ui-controls
-tapfind "cycleSubsBtn"
+tap 905 1005
 sleep 1.5
 shot subtitle-menu
 dump_ui ui-menu
@@ -62,7 +62,7 @@ adb pull /sdcard/full.mp4 "$OUT/full.mp4" || true
 # Part 2: picture-in-picture, normal and wide
 press 1170 540
 sleep 1.2
-tapfind "topPiPBtn"
+tap 2045 55
 sleep 4
 adb shell "screenrecord --time-limit 40 /sdcard/pip.mp4" &
 REC=$!
