@@ -1,0 +1,5 @@
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="recent_videos">[{&quot;p&quot;:&quot;file:\/\/\/sdcard\/Movies\/Sample\/one.mkv&quot;,&quot;n&quot;:&quot;one.mkv&quot;,&quot;t&quot;:12,&quot;d&quot;:100,&quot;v&quot;:{&quot;a&quot;:1,&quot;s&quot;:-1,&quot;sd&quot;:0.5,&quot;ad&quot;:0,&quot;pz&quot;:1,&quot;ka&quot;:&quot;yes&quot;,&quot;va&quot;:&quot;-2.000000&quot;,&quot;x&quot;:[]}}]</string>
+    <boolean name="use_time_remaining" value="false" />
+</map>

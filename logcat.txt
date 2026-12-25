@@ -1,0 +1,17 @@
+--------- beginning of main
+--------- beginning of system
+12-25 01:51:44.586  4461  4461 I mPiPv   : resume key=file:///sdcard/Movies/Sample/one.mkv pos=0 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:51:45.761  4461  4461 I mPiPv   : restoring VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:51:45.762  4461  4461 I mPiPv   : restored: sid=-1 aid=1 panscan=1.0
+12-25 01:51:58.579  4461  4461 I mPiPv   : saving key=file:///sdcard/Movies/Sample/one.mkv pos=12 dur=100 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:51:58.754  4461  4461 I mPiPv   : saving key=file:///sdcard/Movies/Sample/one.mkv pos=12 dur=100 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:51:58.771  4461  4495 I mPiPv   : saving key=file:///sdcard/Movies/Sample/one.mkv pos=0 dur=0 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:02.718  4461  4461 I mPiPv   : resume key=file:///sdcard/Movies/Sample/one.mkv pos=12 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:03.021  4461  4461 I mPiPv   : restoring VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:03.033  4461  4461 I mPiPv   : restored: sid=-1 aid=1 panscan=1.0
+12-25 01:52:10.070  4461  4461 I mPiPv   : saving key=file:///sdcard/Movies/Sample/one.mkv pos=18 dur=100 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:10.185  4461  4461 I mPiPv   : saving key=file:///sdcard/Movies/Sample/one.mkv pos=18 dur=100 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:10.188  4461  4461 I mPiPv   : resume key=file:///sdcard/Movies/Sample/two.mkv pos=0 settings=null
+12-25 01:52:18.833  4461  4461 I mPiPv   : saving key=file:///sdcard/Movies/Sample/two.mkv pos=0 dur=18 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:18.837  4461  4461 I mPiPv   : saving key=file:///sdcard/Movies/Sample/two.mkv pos=0 dur=18 settings=VideoSettings(aid=1, sid=-1, subDelay=0.5, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-2.000000, subs=[])
+12-25 01:52:18.845  4461  4647 I mPiPv   : saving key=file:///sdcard/Movies/Sample/two.mkv pos=0 dur=0 settings=null

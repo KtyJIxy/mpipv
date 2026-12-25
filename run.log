@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+.github/showcase/sample.mkv: 1 file pushed, 0 skipped. 239.4 MB/s (9509486 bytes in 0.038s)
+.github/showcase/short.mkv: 1 file pushed, 0 skipped. 3683.1 MB/s (1629432 bytes in 0.000s)
+showcase-out/seed.xml: 1 file pushed, 0 skipped. 6.8 MB/s (442 bytes in 0.000s)
+SELinux: Loaded file_contexts
