@@ -12,6 +12,40 @@
 
     <SwitchPreferenceCompat
         app:iconSpaceReserved="false"
+        android:defaultValue="true"
+        android:key="sub_adaptive"
+        android:summary="@string/pref_sub_adaptive_summary"
+        android:title="@string/pref_sub_adaptive_title" />
+
+    <ListPreference
+        android:defaultValue="2"
+        app:iconSpaceReserved="false"
+        android:key="sub_lines_full"
+        android:summary="%s"
+        android:entries="@array/sub_lines_values"
+        android:entryValues="@array/sub_lines_values"
+        android:title="@string/pref_sub_lines_full_title" />
+
+    <ListPreference
+        android:defaultValue="2"
+        app:iconSpaceReserved="false"
+        android:key="sub_lines_pip"
+        android:summary="%s"
+        android:entries="@array/sub_lines_values"
+        android:entryValues="@array/sub_lines_values"
+        android:title="@string/pref_sub_lines_pip_title" />
+
+    <ListPreference
+        android:defaultValue="normal"
+        app:iconSpaceReserved="false"
+        android:key="pip_size"
+        android:summary="@string/pref_pip_size_summary"
+        android:entries="@array/pip_size_entries"
+        android:entryValues="@array/pip_size_values"
+        android:title="@string/pref_pip_size_title" />
+
+    <SwitchPreferenceCompat
+        app:iconSpaceReserved="false"
         android:defaultValue="false"
         android:key="display_media_title"
         android:summary="@string/pref_display_media_title_summary"

@@ -17,16 +17,63 @@
         android:layout_height="match_parent">
 
         <LinearLayout
+            android:id="@+id/centerControls"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_centerInParent="true"
+            android:gravity="center"
+            android:layoutDirection="ltr"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/seekBackBtn"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginEnd="28dp"
+                android:background="@drawable/center_small_bg"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="−10"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+
+            <ImageButton
+                android:id="@+id/centerPlayBtn"
+                android:layout_width="72dp"
+                android:layout_height="72dp"
+                android:background="@drawable/center_play_bg"
+                android:contentDescription="@string/btn_play"
+                app:srcCompat="@drawable/ic_play_arrow_black_24dp"
+                app:tint="@color/tint_normal" />
+
+            <Button
+                android:id="@+id/seekFwdBtn"
+                android:layout_width="52dp"
+                android:layout_height="52dp"
+                android:layout_marginStart="28dp"
+                android:background="@drawable/center_small_bg"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:padding="0dp"
+                android:text="+10"
+                android:textColor="@android:color/white"
+                android:textSize="13sp" />
+
+        </LinearLayout>
+
+        <LinearLayout
             android:id="@+id/controls"
             style="?buttonBarStyle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_alignParentBottom="true"
             android:layout_centerHorizontal="true"
-            android:layout_marginLeft="24dp"
-            android:layout_marginTop="60dp"
-            android:layout_marginRight="24dp"
-            android:layout_marginBottom="60dp"
+            android:layout_marginLeft="12dp"
+            android:layout_marginTop="24dp"
+            android:layout_marginRight="12dp"
+            android:layout_marginBottom="16dp"
             android:background="#bf000000"
             android:orientation="vertical">
 
@@ -64,9 +111,8 @@
                     android:id="@+id/fullTitleTextView"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:ellipsize="middle"
                     android:gravity="center"
-                    android:singleLine="true"
+                    android:maxLines="3"
                     android:textColor="@color/tint_normal"
                     android:textSize="16sp"
                     tools:text="Video Title" />
@@ -138,21 +184,45 @@
                 android:gravity="center"
                 android:orientation="horizontal">
 
-                <ImageButton
+                <Button
                     android:id="@+id/cycleAudioBtn"
                     style="?buttonBarButtonStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:srcCompat="@drawable/ic_audiotrack_black_24dp"
-                    app:tint="@color/tint_normal" />
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/chip_bg"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="13sp"
+                    tools:text="Audio · Japanese" />
 
-                <ImageButton
+                <Button
                     android:id="@+id/cycleSubsBtn"
                     style="?buttonBarButtonStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    app:srcCompat="@drawable/ic_subtitles_black_24dp"
-                    app:tint="@color/tint_normal" />
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/chip_bg"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="13sp"
+                    tools:text="Subs · Full" />
 
                 <ImageButton
                     android:id="@+id/playBtn"
@@ -167,17 +237,61 @@
                     android:id="@+id/cycleDecoderBtn"
                     style="?buttonBarButtonStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/chip_bg"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
                     android:textColor="@android:color/white"
+                    android:textSize="13sp"
                     tools:text="HW+" />
 
                 <Button
                     android:id="@+id/cycleSpeedBtn"
                     style="?buttonBarButtonStyle"
                     android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/chip_bg"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
                     android:textColor="@android:color/white"
-                    tools:text="1.00X" />
+                    android:textSize="13sp"
+                    tools:text="1.00x" />
+
+                <Button
+                    android:id="@+id/cycleFitBtn"
+                    style="?buttonBarButtonStyle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="36dp"
+                    android:layout_marginStart="4dp"
+                    android:layout_marginEnd="4dp"
+                    android:background="@drawable/chip_bg"
+                    android:ellipsize="end"
+                    android:maxWidth="170dp"
+                    android:minWidth="0dp"
+                    android:minHeight="0dp"
+                    android:paddingStart="14dp"
+                    android:paddingEnd="14dp"
+                    android:singleLine="true"
+                    android:textAllCaps="false"
+                    android:textColor="@android:color/white"
+                    android:textSize="13sp"
+                    tools:text="Fit" />
 
             </LinearLayout>
         </LinearLayout>
@@ -234,6 +348,18 @@
                 android:minHeight="40dp"
                 android:padding="4dp"
                 app:srcCompat="@drawable/ic_lock_24dp"
+                app:tint="@color/tint_normal" />
+
+            <ImageButton
+                android:id="@+id/topAudioOnlyBtn"
+                style="?buttonBarButtonStyle"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minWidth="40dp"
+                android:minHeight="40dp"
+                android:padding="4dp"
+                android:contentDescription="@string/audio_only_toggle"
+                app:srcCompat="@drawable/ic_audiotrack_black_24dp"
                 app:tint="@color/tint_normal" />
 
             <ImageButton

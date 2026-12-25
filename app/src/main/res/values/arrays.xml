@@ -30,6 +30,20 @@
         <item>audio-only</item>
         <item>always</item>
     </string-array>
+    <string-array name="sub_lines_values" translatable="false">
+        <item>1</item>
+        <item>2</item>
+        <item>3</item>
+        <item>4</item>
+    </string-array>
+    <string-array name="pip_size_entries">
+        <item>Normal (video shape)</item>
+        <item>Wide (largest)</item>
+    </string-array>
+    <string-array name="pip_size_values" translatable="false">
+        <item>normal</item>
+        <item>wide</item>
+    </string-array>
     <string-array name="auto_rotation_entries">
         <item>Automatic</item>
         <item>Default landscape</item>

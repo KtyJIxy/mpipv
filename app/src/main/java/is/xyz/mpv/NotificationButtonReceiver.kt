@@ -16,6 +16,7 @@ class NotificationButtonReceiver : BroadcastReceiver() {
             "$PREFIX.PLAY_PAUSE" -> MPVLib.command(arrayOf("cycle", "pause"))
             "$PREFIX.ACTION_PREV" -> MPVLib.command(arrayOf("playlist-prev"))
             "$PREFIX.ACTION_NEXT" -> MPVLib.command(arrayOf("playlist-next"))
+            "$PREFIX.PIP_SIZE" -> MPVActivity.instance?.togglePiPSize()
         }
     }
 

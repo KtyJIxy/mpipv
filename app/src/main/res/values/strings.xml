@@ -3,7 +3,34 @@
      them to be changed based on the locale and options. -->
 <resources xmlns:tools="http://schemas.android.com/tools" tools:ignore="MissingTranslation">
     <!-- Simple strings. -->
-    <string name="mpv_activity">mpv</string>
+    <string name="mpv_activity" translatable="false">mPiPv</string>
+    <string name="audio_only_toggle">Audio only</string>
+    <string name="audio_only_on">Audio only: video off</string>
+    <string name="audio_only_off">Video on</string>
+    <string name="pip_size_action">PiP size</string>
+    <string name="pref_pip_size_title">Picture-in-picture size</string>
+    <string name="pref_pip_size_summary">Normal follows the video shape. Wide asks Android for the widest, largest window it allows. Can also be switched with a button inside the PiP window.</string>
+    <string name="fit_toggle">Fit / crop / stretch</string>
+    <string name="fit_fit">Fit</string>
+    <string name="fit_crop">Crop to fill</string>
+    <string name="fit_stretch">Stretch</string>
+    <string name="sub_size">Subtitle size</string>
+    <string name="pref_sub_adaptive_title">Adaptive subtitle size</string>
+    <string name="pref_sub_adaptive_summary">Each subtitle gets the biggest size that fits in the allowed number of lines: short phrases big, long ones smaller. The Subtitle size in the advanced menu is the largest size used.</string>
+    <string name="pref_sub_lines_full_title">Subtitle lines, full screen</string>
+    <string name="pref_sub_lines_pip_title">Subtitle lines, PiP and small window</string>
+    <string name="chip_audio">Audio · %s</string>
+    <string name="chip_subs">Subs · %s</string>
+    <string name="sub_adaptive_button">Adaptive: %s</string>
+    <string name="state_on">on</string>
+    <string name="state_off">off</string>
+    <string name="recent_progress">%1$s / %2$s · %3$d%%</string>
+    <string name="recent_watched">Watched · %1$s</string>
+    <string name="sub_size_reset">Reset</string>
+    <string name="sub_add_file">Add file</string>
+    <string name="sub_size_pip">PiP subtitle size</string>
+    <string name="recent_title">Recent</string>
+    <string name="recent_remove">Remove from recent</string>
     <string name="label_share_intent">Play in mpv</string>
     <string name="title_activity_settings">Settings</string>
     <string name="dialog_ok">OK</string>

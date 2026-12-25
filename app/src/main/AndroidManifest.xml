@@ -251,6 +251,7 @@
                 <action android:name="is.xyz.mpv.PLAY_PAUSE" />
                 <action android:name="is.xyz.mpv.ACTION_PREV" />
                 <action android:name="is.xyz.mpv.ACTION_NEXT" />
+                <action android:name="is.xyz.mpv.PIP_SIZE" />
             </intent-filter>
         </receiver>
     </application>

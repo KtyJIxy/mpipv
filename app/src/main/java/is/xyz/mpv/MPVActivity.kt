@@ -133,6 +133,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         override fun run() {
             binding.topControls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION)
+            binding.centerControls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION)
             binding.controls.animate().alpha(0f).setDuration(CONTROLS_FADE_DURATION).setListener(listener)
         }
     }
@@ -193,13 +194,19 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         with (binding) {
             prevBtn.setOnClickListener { playlistPrev() }
             nextBtn.setOnClickListener { playlistNext() }
-            cycleAudioBtn.setOnClickListener { cycleAudio() }
-            cycleSubsBtn.setOnClickListener { cycleSub() }
+            cycleAudioBtn.setOnClickListener { pickAudio() }
+            cycleSubsBtn.setOnClickListener { pickSub() }
+            cycleFitBtn.setOnClickListener { cycleFit() }
+            cycleFitBtn.setOnLongClickListener { pickFit(); true }
+            seekBackBtn.setOnClickListener { MPVLib.command(arrayOf("seek", "-10", "relative")) }
+            seekFwdBtn.setOnClickListener { MPVLib.command(arrayOf("seek", "10", "relative")) }
+            centerPlayBtn.setOnClickListener { player.cyclePause() }
             playBtn.setOnClickListener { player.cyclePause() }
             cycleDecoderBtn.setOnClickListener { player.cycleHwdec() }
-            cycleSpeedBtn.setOnClickListener { cycleSpeed() }
+            cycleSpeedBtn.setOnClickListener { pickSpeed() }
             topLockBtn.setOnClickListener { lockUI() }
             topPiPBtn.setOnClickListener { goIntoPiP() }
+            topAudioOnlyBtn.setOnClickListener { toggleAudioOnly() }
             topMenuBtn.setOnClickListener { openTopMenu() }
             unlockBtn.setOnClickListener { unlockUI() }
             playbackDurationTxt.setOnClickListener {
@@ -208,9 +215,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                 updatePlaybackDuration(psc.durationSec)
             }
 
-            cycleAudioBtn.setOnLongClickListener { pickAudio(); true }
-            cycleSpeedBtn.setOnLongClickListener { pickSpeed(); true }
-            cycleSubsBtn.setOnLongClickListener { pickSub(); true }
+            cycleAudioBtn.setOnLongClickListener { cycleAudio(); true }
+            cycleSpeedBtn.setOnLongClickListener { cycleSpeed(); true }
+            cycleSubsBtn.setOnLongClickListener { cycleSub(); true }
             prevBtn.setOnLongClickListener { openPlaylistMenu(pauseForDialog()); true }
             nextBtn.setOnLongClickListener { openPlaylistMenu(pauseForDialog()); true }
             cycleDecoderBtn.setOnLongClickListener { pickDecoder(); true }
@@ -253,6 +260,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun onCreate(icicle: Bundle?) {
         super.onCreate(icicle)
+        instance = this
 
         // Do these here and not in MainActivity because mpv can be launched from a file browser
         Utils.copyAssets(this)
@@ -266,6 +274,10 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
         // Initialize listeners for the player view
         initListeners()
+        binding.player.addOnLayoutChangeListener { _, l, t, r, b, ol, ot, or2, ob ->
+            if (r - l != or2 - ol || b - t != ob - ot)
+                eventUiHandler.post { lastFitPercent = -1; refitSubtitle() }
+        }
 
         gestures = TouchGestures(this)
 
@@ -302,6 +314,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             return
         }
 
+        resumeFallbackSec = findResumeFallback()
         player.addObserver(this)
         player.initialize(filesDir.path, cacheDir.path)
         player.playFile(filepath)
@@ -327,7 +340,122 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         volumeControlStream = STREAM_TYPE
     }
 
+    private var resumeFallbackSec = 0
+
+    /** Position remembered in the Recent list, used if mpv's own resume data is missing. */
+    /** Subtitle files the user added to this video, remembered for next time. */
+    private val externalSubs = mutableListOf<String>()
+    private var resumeSettings: RecentVideos.VideoSettings? = null
+    /** Set when another video replaces the one playing: mpv keeps delays and crop between files. */
+    private var resetChoicesOnLoad = false
+
+    private fun resetVideoChoices() {
+        MPVLib.setPropertyDouble("sub-delay", 0.0)
+        MPVLib.setPropertyDouble("audio-delay", 0.0)
+        MPVLib.setPropertyDouble("panscan", 0.0)
+        MPVLib.setPropertyString("keepaspect", "yes")
+        MPVLib.setPropertyString("video-aspect-override", "-2")
+    }
+
+    /** The Recent-list key of the video that is playing now (not always what `intent` says). */
+    private var currentKey: String? = null
+
+    private fun keyFor(i: Intent): String? = i.data?.toString() ?: i.getStringExtra("filepath")
+
+    private fun findResumeFallback(): Int {
+        val key = keyFor(intent) ?: return 0
+        return prepareResume(key)
+    }
+
+    /** Makes `key` the current video and looks up where to continue and which choices to restore. */
+    private fun prepareResume(key: String): Int {
+        currentKey = key
+        externalSubs.clear()
+        lastSettings = null
+        resumeSettings = null
+        if (!getDefaultSharedPreferences(this).getBoolean("save_position", true))
+            return 0
+        var e = RecentVideos.load(this).firstOrNull { it.path == key }
+        if (e == null) {
+            // opened from a file manager or another app: put it in the Recent list too
+            RecentVideos.add(this, key)
+            e = RecentVideos.load(this).firstOrNull { it.path == key } ?: return 0
+        }
+        resumeSettings = e.settings
+        Log.i("mPiPv", "resume key=$key pos=${e.pos} settings=${e.settings}")
+        e.settings?.subs?.let { externalSubs.addAll(it) }
+        return if (e.pos > 5 && e.pos < e.dur - 15) e.pos else 0
+    }
+
+    /** Puts back the audio / subtitle track, delays and picture fit chosen last time. */
+    private fun restoreVideoSettings(v: RecentVideos.VideoSettings) {
+        Log.i("mPiPv", "restoring $v")
+        v.subs.forEach { MPVLib.command(arrayOf("sub-add", it, "cached")) }
+        if (v.aid > 0)
+            player.aid = v.aid
+        player.sid = v.sid
+        player.subDelay = v.subDelay
+        MPVLib.setPropertyDouble("audio-delay", v.audioDelay)
+        MPVLib.setPropertyString("video-aspect-override", v.aspect)
+        MPVLib.setPropertyDouble("panscan", v.panscan)
+        MPVLib.setPropertyString("keepaspect", v.keepAspect)
+        Log.i("mPiPv", "restored: sid=${player.sid} aid=${player.aid} panscan=${MPVLib.getPropertyDouble("panscan")}")
+        updateChips()
+    }
+
+    private var lastSettings: RecentVideos.VideoSettings? = null
+    private var lastSettingsAt = 0L
+
+    /** The video's current choices, or null while no video is loaded (for example at the end). */
+    private fun readVideoSettings(): RecentVideos.VideoSettings? {
+        // while a video is being closed its duration may still be readable but its tracks are gone
+        if (MPVLib.getPropertyDouble("duration") == null ||
+            (MPVLib.getPropertyInt("track-list/count") ?: 0) <= 0)
+            return null
+        return RecentVideos.VideoSettings(
+            player.aid, player.sid, player.subDelay ?: 0.0,
+            MPVLib.getPropertyDouble("audio-delay") ?: 0.0,
+            MPVLib.getPropertyDouble("panscan") ?: 0.0,
+            MPVLib.getPropertyString("keepaspect") ?: "yes",
+            MPVLib.getPropertyString("video-aspect-override") ?: "-1",
+            externalSubs.toList())
+    }
+
+    /** Keeps a recent copy of the choices, since the video may already be unloaded when we leave. */
+    private fun snapshotSettings() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - lastSettingsAt < 3000)
+            return
+        lastSettingsAt = now
+        try {
+            readVideoSettings()?.let { lastSettings = it }
+        } catch (e: Exception) { }
+    }
+
+    /** Remember the position of the current video for the Recent list. */
+    private fun saveRecentProgress() {
+        val key = currentKey ?: keyFor(intent) ?: return
+        if (!useAudioUI && psc.positionSec > 3) {
+            try {
+                val f = RecentVideos.thumbFile(this, key)
+                f.parentFile?.mkdirs()
+                MPVLib.command(arrayOf("screenshot-to-file", f.absolutePath, "video"))
+            } catch (e: Exception) {
+                Log.w(TAG, "could not save thumbnail", e)
+            }
+        }
+        try {
+            // read now if the video is still loaded, else use the copy kept while playing
+            val settings = readVideoSettings() ?: lastSettings
+            Log.i("mPiPv", "saving key=$key pos=${psc.positionSec} dur=${psc.durationSec} settings=$settings")
+            RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec, settings)
+        } catch (e: Exception) {
+            Log.w(TAG, "could not save recent progress", e)
+        }
+    }
+
     private fun finishWithResult(code: Int, includeTimePos: Boolean = false) {
+        saveRecentProgress()
         // Refer to http://mpv-android.github.io/mpv-android/intent.html
         // FIXME: should track end-file events to accurately report OK vs CANCELED
         if (isFinishing) // only count first call
@@ -344,6 +472,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     override fun onDestroy() {
         Log.v(TAG, "Exiting.")
+        if (instance === this)
+            instance = null
 
         // Suppress any further callbacks
         activityIsForeground = false
@@ -385,6 +515,18 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         val filepath = intent?.let { parsePathFromIntent(it) }
         if (filepath == null) {
             return
+        }
+
+        val replacing = !(!activityIsForeground && didResumeBackgroundPlayback) || this.newIntentReplace
+        if (replacing) {
+            // the previous video is left: keep its progress and choices under its own name
+            saveRecentProgress()
+            setIntent(intent)
+            intent?.let { keyFor(it) }?.let { key ->
+                RecentVideos.add(this, key)
+                resumeFallbackSec = prepareResume(key)
+                resetChoicesOnLoad = true
+            }
         }
 
         if (!activityIsForeground && didResumeBackgroundPlayback) {
@@ -455,6 +597,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     private fun onPauseImpl() {
+        saveRecentProgress()
         val shouldBackground = shouldBackground()
 
         activityIsForeground = false
@@ -465,6 +608,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             // preventing useless busywork
             MPVLib.command(arrayOf("stop"))
         } else if (!shouldBackground) {
+            // the app may be killed while it is in the background: remember the position now
+            savePosition()
             player.paused = true
             // clear any old thumbnails
             BackgroundPlaybackService.thumbnail = null
@@ -502,7 +647,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             0
         this.backgroundPlayMode = getString("background_play", R.string.pref_background_play_default)
         this.noUIPauseMode = getString("no_ui_pause", R.string.pref_no_ui_pause_default)
-        this.shouldSavePosition = prefs.getBoolean("save_position", false)
+        this.shouldSavePosition = prefs.getBoolean("save_position", true)
         if (this.autoRotationMode != "manual") // don't reset
             this.autoRotationMode = getString("auto_rotation", R.string.pref_auto_rotation_default)
         this.controlsAtBottom = prefs.getBoolean("bottom_controls", true)
@@ -722,14 +867,17 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         fadeHandler.removeCallbacks(fadeRunnable)
         binding.controls.animate().cancel()
         binding.topControls.animate().cancel()
+        binding.centerControls.animate().cancel()
 
         // reset controls alpha to be visible
         binding.controls.alpha = 1f
         binding.topControls.alpha = 1f
+        binding.centerControls.alpha = 1f
 
         if (binding.controls.visibility != View.VISIBLE) {
             binding.controls.visibility = View.VISIBLE
             binding.topControls.visibility = View.VISIBLE
+            syncCenterControls()
 
             if (this.statsFPS) {
                 updateStats()
@@ -753,6 +901,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         // see http://stackoverflow.com/a/12655713/2606891
         binding.controls.visibility = View.GONE
         binding.topControls.visibility = View.GONE
+        binding.centerControls.visibility = View.GONE
         binding.statsTextView.visibility = View.GONE
 
         val insetsController = WindowCompat.getInsetsController(window, window.decorView)
@@ -1022,8 +1171,19 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (state) {
             lockedUI = true
             hideControls()
+            if (subAdaptiveEnabled()) {
+                eventUiHandler.post { lastFitPercent = -1; refitSubtitle() }
+                return
+            }
+            // the window is tiny: use the separate PiP subtitle size
+            MPVLib.setPropertyString("sub-ass-override", "scale")
+            MPVLib.setPropertyDouble("sub-scale", userSubScalePip())
             return
         }
+        if (subAdaptiveEnabled())
+            eventUiHandler.post { lastFitPercent = -1; refitSubtitle() }
+        else
+            MPVLib.setPropertyDouble("sub-scale", userSubScale())
 
         unlockUI()
         // For whatever stupid reason Android provides no good detection for when PiP is exited
@@ -1240,13 +1400,108 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             trackSwitchNotification { TrackData(it.mpvId, SubTrackDialog.TRACK_TYPE) }
         }
 
+        val container = android.widget.LinearLayout(this)
+        container.orientation = android.widget.LinearLayout.VERTICAL
+
+        fun actionButton(textRes: Int, onClick: () -> Unit): Button {
+            val b = Button(this, null, android.R.attr.borderlessButtonStyle)
+            b.setText(textRes)
+            b.isAllCaps = false
+            b.textSize = 13f
+            b.setOnClickListener { onClick() }
+            b.layoutParams = android.widget.LinearLayout.LayoutParams(
+                0, android.widget.LinearLayout.LayoutParams.WRAP_CONTENT, 1f)
+            return b
+        }
+        fun row(vararg buttons: Button): android.widget.LinearLayout {
+            val r = android.widget.LinearLayout(this)
+            r.orientation = android.widget.LinearLayout.HORIZONTAL
+            buttons.forEach { r.addView(it) }
+            return r
+        }
+
+        val adaptiveBtn = actionButton(R.string.sub_adaptive_button) {}
+        fun updateAdaptiveText() {
+            adaptiveBtn.text = getString(R.string.sub_adaptive_button,
+                getString(if (subAdaptiveEnabled()) R.string.state_on else R.string.state_off))
+        }
+        updateAdaptiveText()
+        adaptiveBtn.setOnClickListener {
+            toggleSubAdaptive()
+            updateAdaptiveText()
+        }
+
+        // the track list scrolls inside a limited height so the buttons below stay visible
+        val trackView = impl.buildView(LayoutInflater.from(this))
+        trackView.layoutParams = android.widget.LinearLayout.LayoutParams(
+            android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+            (resources.displayMetrics.heightPixels * 0.38).toInt())
+        container.addView(trackView)
+
+        // the paused state is passed on to the next dialog instead of being restored in between
+        var handedOver = false
+        fun handOver(next: (StateRestoreCallback) -> Unit) {
+            handedOver = true
+            dialog.dismiss()
+            next(restore)
+        }
+        container.addView(row(
+            actionButton(R.string.sub_size) { handOver { pickSubSize(it) } },
+            actionButton(R.string.sub_size_pip) { handOver { pickSubSize(it, true) } }
+        ))
+        container.addView(row(
+            actionButton(R.string.sub_delay) { handOver { pickSubDelay(it) } },
+            actionButton(R.string.sub_add_file) {
+                // stay open (and paused) while the file picker is shown
+                openFilePickerFor(RCODE_EXTERNAL_SUB, R.string.open_external_sub) { result, data ->
+                    addExternalThing("sub-add", result, data)
+                    dialog.dismiss()
+                }
+            }
+        ))
+        container.addView(row(adaptiveBtn))
+
         dialog = with (AlertDialog.Builder(this)) {
-            val inflater = LayoutInflater.from(context)
-            setView(impl.buildView(inflater))
-            setOnDismissListener { restore() }
+            setView(container)
+            setOnDismissListener { if (!handedOver) restore() }
             create()
         }
         dialog.show()
+    }
+
+    private fun pickSubDelay(restoreState: StateRestoreCallback) {
+        val picker = SubDelayDialog(-600.0, 600.0)
+        val dialog = with(AlertDialog.Builder(this)) {
+            setTitle(R.string.sub_delay)
+            val inflater = LayoutInflater.from(context)
+            setView(picker.buildView(inflater))
+            setPositiveButton(R.string.dialog_ok) { _, _ ->
+                picker.delay1?.let { player.subDelay = it }
+                picker.delay2?.let { player.secondarySubDelay = it }
+            }
+            setNegativeButton(R.string.dialog_cancel) { dialog, _ -> dialog.cancel() }
+            setOnDismissListener { restoreState() }
+            create()
+        }
+
+        picker.delay1 = player.subDelay ?: 0.0
+        picker.delay2 = if (player.secondarySid != -1) player.secondarySubDelay else null
+        dialog.show()
+    }
+
+    private fun toggleSubAdaptive() {
+        val prefs = getDefaultSharedPreferences(this)
+        val now = !subAdaptiveEnabled()
+        prefs.edit().putBoolean("sub_adaptive", now).apply()
+        if (now) {
+            lastFitPercent = -1
+            refitSubtitle()
+        } else {
+            // back to the plain size the user chose
+            MPVLib.setPropertyDouble("sub-scale", userSubScale())
+        }
+        Toast.makeText(this, getString(R.string.sub_adaptive_button,
+            getString(if (now) R.string.state_on else R.string.state_off)), Toast.LENGTH_SHORT).show()
     }
 
     private fun openPlaylistMenu(restore: StateRestoreCallback) {
@@ -1327,6 +1582,157 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
     }
 
+    private var subPreviewActive = false
+
+    /** Subtitle size slider; the subtitle on the screen changes while dragging. */
+    private fun pickSubSize(restoreState: StateRestoreCallback, pip: Boolean = false) {
+        MPVLib.setPropertyString("sub-ass-override", "scale")
+        val prefs = getDefaultSharedPreferences(this)
+        val prefKey = if (pip) "sub_scale_pip" else "sub_scale"
+        val defaultPercent = if (pip) SUB_SCALE_PIP_DEFAULT_PERCENT else SUB_SCALE_DEFAULT_PERCENT
+        val maxPercent = if (pip) 800 else 500
+        val startPercent = ((if (pip) userSubScalePip() else userSubScale()) * 100).toInt()
+            .coerceIn(30, maxPercent)
+        var chosen = startPercent
+
+        val box = android.widget.LinearLayout(this)
+        box.orientation = android.widget.LinearLayout.VERTICAL
+        val pad = Utils.convertDp(this, 20f)
+        box.setPadding(pad, pad / 2, pad, 0)
+        val label = android.widget.TextView(this)
+        val bar = SeekBar(this)
+        bar.max = maxPercent - 30
+        val pending = java.util.concurrent.atomic.AtomicInteger(-1)
+        fun show(p: Int) {
+            chosen = p
+            label.text = String.format("%.2f×", p / 100.0)
+            subPreviewActive = true
+            // set the property off the UI thread, only the latest value matters
+            if (pending.getAndSet(p) == -1) {
+                Thread {
+                    while (true) {
+                        val v = pending.get()
+                        MPVLib.setPropertyDouble("sub-scale", v / 100.0)
+                        if (pending.compareAndSet(v, -1))
+                            break
+                    }
+                }.start()
+            }
+        }
+        bar.progress = startPercent - 30
+        label.text = String.format("%.2f×", startPercent / 100.0)
+        bar.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(sb: SeekBar?, value: Int, fromUser: Boolean) {
+                if (fromUser) show(value + 30)
+            }
+            override fun onStartTrackingTouch(sb: SeekBar?) {}
+            override fun onStopTrackingTouch(sb: SeekBar?) {}
+        })
+        box.addView(label)
+        box.addView(bar)
+
+        val dialog = with(AlertDialog.Builder(this)) {
+            setTitle(if (pip) R.string.sub_size_pip else R.string.sub_size)
+            setView(box)
+            setPositiveButton(R.string.dialog_ok) { _, _ ->
+                prefs.edit().putFloat(prefKey, chosen / 100f).apply()
+            }
+            setNeutralButton(R.string.sub_size_reset) { _, _ ->
+                chosen = defaultPercent
+                prefs.edit().putFloat(prefKey, defaultPercent / 100f).apply()
+            }
+            setNegativeButton(R.string.dialog_cancel) { d, _ -> d.cancel() }
+            setOnDismissListener {
+                subPreviewActive = false
+                lastFitPercent = -1
+                if (subAdaptiveEnabled())
+                    refitSubtitle()
+                else
+                    MPVLib.setPropertyDouble("sub-scale", userSubScale())
+                restoreState()
+            }
+            create()
+        }
+        dialog.show()
+    }
+
+    // Adaptive subtitle size: biggest size that fits in a few lines, per subtitle line
+    private var lastSubText = ""
+    private var lastFitPercent = -1
+
+    private fun subAdaptiveEnabled() =
+        getDefaultSharedPreferences(this).getBoolean("sub_adaptive", true)
+
+    private fun userSubScalePip() =
+        getDefaultSharedPreferences(this).getFloat("sub_scale_pip", SUB_SCALE_PIP_DEFAULT_PERCENT / 100f).toDouble()
+
+    private fun userSubScale() =
+        getDefaultSharedPreferences(this).getFloat("sub_scale", SUB_SCALE_DEFAULT_PERCENT / 100f).toDouble()
+
+    private fun refitSubtitle() {
+        if (isFinishing || !subAdaptiveEnabled() || subPreviewActive)
+            return
+        val text = lastSubText.trim()
+        if (text.isEmpty())
+            return
+        val w = binding.player.width
+        val h = binding.player.height
+        if (w <= 0 || h <= 0)
+            return
+        val prefs = getDefaultSharedPreferences(this)
+        val small = w < resources.displayMetrics.widthPixels * SMALL_WINDOW_FRACTION
+        val maxLines = (prefs.getString(if (small) "sub_lines_pip" else "sub_lines_full", "2") ?: "2")
+            .toIntOrNull() ?: 2
+        val refPx = (MPVLib.getPropertyDouble("sub-font-size") ?: 55.0) * h / 720.0
+        // small windows (PiP) may go bigger, since mpv shrinks text with the window
+        val maxPercent = ((if (small) userSubScalePip() else userSubScale()) * 100).toInt()
+        val heightLimit = (h * (if (small) 0.33 else 0.25)).toInt()
+        val percent = SubtitleFit.fitPercent(text, refPx, w, heightLimit, maxLines, maxPercent)
+        if (percent != lastFitPercent) {
+            lastFitPercent = percent
+            MPVLib.setPropertyString("sub-ass-override", "scale")
+            MPVLib.setPropertyDouble("sub-scale", percent / 100.0)
+        }
+    }
+
+    private var fitMode = 0
+
+    /** Cycle between fit, crop (fill the screen) and stretch. */
+    private fun cycleFit() {
+        fitMode = (fitMode + 1) % 3
+        MPVLib.setPropertyString("video-aspect-override", "-1")
+        MPVLib.setPropertyDouble("panscan", if (fitMode == 1) 1.0 else 0.0)
+        MPVLib.setPropertyString("keepaspect", if (fitMode == 2) "no" else "yes")
+        updateChips()
+    }
+
+    // Subtitle size: remembered between sessions and enlarged inside the PiP window
+    private var subScaleApplied = false
+    private var subScaleBeforePiP: Double? = null
+
+    private fun applySavedSubScale() {
+        if (subScaleApplied)
+            return
+        subScaleApplied = true
+        MPVLib.setPropertyString("sub-ass-override", "scale")
+        MPVLib.setPropertyDouble("sub-scale", userSubScale())
+    }
+
+    /** Same as the "background playback" menu entry: keep playing the sound and leave the screen. */
+    private fun toggleAudioOnly() {
+        backgroundPlayMode = "always"
+        player.paused = false
+        moveTaskToBack(true)
+    }
+
+    /** Switch between the normal and the wide PiP window (called from the PiP action). */
+    fun togglePiPSize() {
+        val prefs = getDefaultSharedPreferences(this)
+        val wide = prefs.getString("pip_size", "normal") == "wide"
+        prefs.edit().putString("pip_size", if (wide) "normal" else "wide").apply()
+        updatePiPParams()
+    }
+
     private fun goIntoPiP() {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.N)
             return
@@ -1382,20 +1788,22 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         dialog.show()
     }
 
+    private fun addExternalThing(cmd: String, result: Int, data: Intent?) {
+        if (result != RESULT_OK)
+            return
+        // file picker may return a content URI or a bare file path
+        val path = data!!.getStringExtra("path")!!
+        val path2 = if (path.startsWith("content://"))
+            translateContentUri(Uri.parse(path))
+        else
+            path
+        MPVLib.command(arrayOf(cmd, path2, "cached"))
+        if (cmd == "sub-add" && path2 !in externalSubs)
+            externalSubs.add(path2)
+    }
+
     private fun openTopMenu() {
         val restoreState = pauseForDialog()
-
-        fun addExternalThing(cmd: String, result: Int, data: Intent?) {
-            if (result != RESULT_OK)
-                return
-            // file picker may return a content URI or a bare file path
-            val path = data!!.getStringExtra("path")!!
-            val path2 = if (path.startsWith("content://"))
-                translateContentUri(Uri.parse(path))
-            else
-                path
-            MPVLib.command(arrayOf(cmd, path2, "cached"))
-        }
 
         /******/
         val hiddenButtons = mutableSetOf<Int>()
@@ -1549,24 +1957,12 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             genericPickerDialog(picker, R.string.audio_delay, "audio-delay", restoreState)
             false
         })
+        buttons.add(MenuItem(R.id.subSizeBtn) {
+            pickSubSize(restoreState)
+            false
+        })
         buttons.add(MenuItem(R.id.subDelayBtn) {
-            val picker = SubDelayDialog(-600.0, 600.0)
-            val dialog = with(AlertDialog.Builder(this)) {
-                setTitle(R.string.sub_delay)
-                val inflater = LayoutInflater.from(context)
-                setView(picker.buildView(inflater))
-                setPositiveButton(R.string.dialog_ok) { _, _ ->
-                    picker.delay1?.let { player.subDelay = it }
-                    picker.delay2?.let { player.secondarySubDelay = it }
-                }
-                setNegativeButton(R.string.dialog_cancel) { dialog, _ -> dialog.cancel() }
-                setOnDismissListener { restoreState() }
-                create()
-            }
-
-            picker.delay1 = player.subDelay ?: 0.0
-            picker.delay2 = if (player.secondarySid != -1) player.secondarySubDelay else null
-            dialog.show()
+            pickSubDelay(restoreState)
             false
         })
 
@@ -1575,7 +1971,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         if (player.aid == -1 || player.vid == -1)
             hiddenButtons.add(R.id.audioDelayBtn)
         if (player.sid == -1 && player.secondarySid == -1)
-            hiddenButtons.addAll(arrayOf(R.id.subDelayBtn, R.id.rowSubSeek))
+            hiddenButtons.addAll(arrayOf(R.id.subDelayBtn, R.id.rowSubSeek, R.id.subSizeBtn))
         /******/
 
         genericMenu(R.layout.dialog_advanced_menu, buttons, hiddenButtons, restoreState)
@@ -1629,14 +2025,15 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun updateAudioUI() {
         val audioButtons = arrayOf(R.id.prevBtn, R.id.cycleAudioBtn, R.id.playBtn,
                 R.id.cycleSpeedBtn, R.id.nextBtn)
-        val videoButtons = arrayOf(R.id.cycleAudioBtn, R.id.cycleSubsBtn, R.id.playBtn,
-                R.id.cycleDecoderBtn, R.id.cycleSpeedBtn)
+        val videoButtons = arrayOf(R.id.cycleAudioBtn, R.id.cycleSubsBtn,
+                R.id.cycleSpeedBtn, R.id.cycleFitBtn, R.id.cycleDecoderBtn)
 
         val shouldUseAudioUI = isPlayingAudioOnly()
         if (shouldUseAudioUI == useAudioUI)
             return
         useAudioUI = shouldUseAudioUI
         Log.v(TAG, "Audio UI: $useAudioUI")
+        syncCenterControls()
 
         val seekbarGroup = binding.controlsSeekbarGroup
         val buttonGroup = binding.controlsButtonGroup
@@ -1722,12 +2119,64 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun updatePlaybackStatus(paused: Boolean) {
         val r = if (paused) R.drawable.ic_play_arrow_black_24dp else R.drawable.ic_pause_black_24dp
         binding.playBtn.setImageResource(r)
+        binding.centerPlayBtn.setImageResource(r)
 
         updatePiPParams()
         if (paused) {
             window.clearFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
         } else {
             window.addFlags(WindowManager.LayoutParams.FLAG_KEEP_SCREEN_ON)
+        }
+    }
+
+    /** The big centre buttons belong to the video UI only, and follow the visibility of the controls. */
+    private fun syncCenterControls() {
+        binding.centerControls.visibility =
+            if (!useAudioUI && binding.controls.visibility == View.VISIBLE) View.VISIBLE else View.GONE
+    }
+
+    /** Shows the current audio / subtitle choice on the chips. */
+    private fun updateChips() {
+        fitMode = when {
+            (MPVLib.getPropertyDouble("panscan") ?: 0.0) > 0.0 -> 1
+            MPVLib.getPropertyString("keepaspect") == "no" -> 2
+            else -> 0
+        }
+        val audioName = player.tracks["audio"]?.firstOrNull { it.mpvId == player.aid }?.name
+        binding.cycleAudioBtn.text = getString(R.string.chip_audio, audioName ?: getString(R.string.track_off))
+        val subName = player.tracks["sub"]?.firstOrNull { it.mpvId == player.sid }?.name
+        binding.cycleSubsBtn.text = getString(R.string.chip_subs, subName ?: getString(R.string.track_off))
+        binding.cycleFitBtn.text = getString(
+            when (fitMode) { 1 -> R.string.fit_crop; 2 -> R.string.fit_stretch; else -> R.string.fit_fit })
+    }
+
+    private fun pickFit() {
+        val names = arrayOf(
+            getString(R.string.fit_fit), getString(R.string.fit_crop), getString(R.string.fit_stretch),
+            "16:9", "16:10", "4:3", "2.35:1")
+        val restore = pauseForDialog()
+        with (AlertDialog.Builder(this)) {
+            setItems(names) { dialog, item ->
+                when (item) {
+                    0, 1, 2 -> {
+                        fitMode = item
+                        MPVLib.setPropertyString("video-aspect-override", "-1")
+                        MPVLib.setPropertyDouble("panscan", if (item == 1) 1.0 else 0.0)
+                        MPVLib.setPropertyString("keepaspect", if (item == 2) "no" else "yes")
+                    }
+                    else -> {
+                        fitMode = 0
+                        MPVLib.setPropertyString("keepaspect", "yes")
+                        MPVLib.setPropertyDouble("panscan", 0.0)
+                        MPVLib.setPropertyString("video-aspect-override",
+                            arrayOf("16:9", "16:10", "4:3", "2.35")[item - 3])
+                    }
+                }
+                updateChips()
+                dialog.dismiss()
+            }
+            setOnDismissListener { restore() }
+            create().show()
         }
     }
 
@@ -1823,9 +2272,17 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         } else {
             actions.add(playPauseAction)
         }
+        // extra button to switch between the normal and the wide window, if there is room for it
+        if (actions.size < maxNumPictureInPictureActions) {
+            actions.add(makeRemoteAction(
+                R.drawable.ic_picture_in_picture_24dp, R.string.pip_size_action, "PIP_SIZE"
+            ))
+        }
 
+        val wide = getDefaultSharedPreferences(this)
+            .getString("pip_size", "normal") == "wide"
         val params = with(PictureInPictureParams.Builder()) {
-            val aspect = player.getVideoAspect() ?: 0.0
+            val aspect = if (wide) PIP_WIDE_ASPECT else (player.getVideoAspect() ?: 0.0)
             setAspectRatio(Rational(aspect.times(10000).toInt(), 10000))
             setActions(actions)
         }
@@ -1886,7 +2343,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun eventPropertyUi(property: String, dummy: Any?, metaUpdated: Boolean) {
         if (!activityIsForeground) return
         when (property) {
-            "track-list" -> player.loadTracks()
+            "track-list" -> { player.loadTracks(); updateChips() }
             "current-tracks/audio/selected", "current-tracks/video/image" -> updateAudioUI()
             "hwdec-current" -> updateDecoderButton()
         }
@@ -1949,6 +2406,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             })
         } else if (property == "current-tracks/audio/selected") {
             updateAudioPresence()
+            eventUiHandler.post { updateChips() }
+        } else if (property == "current-tracks/sub/selected") {
+            eventUiHandler.post { updateChips() }
         }
 
         if (property == "pause" || property == "current-tracks/audio/selected")
@@ -1979,6 +2439,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun eventProperty(property: String, value: Long) {
+        if (property == "time-pos")
+            snapshotSettings()
         if (psc.update(property, value))
             updateMediaSession()
 
@@ -1995,6 +2457,12 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun eventProperty(property: String, value: String) {
+        if (property == "sub-text") {
+            eventUiHandler.post {
+                lastSubText = value
+                refitSubtitle()
+            }
+        }
         val metaUpdated = psc.update(property, value)
         if (metaUpdated)
             updateMediaSession()
@@ -2004,6 +2472,26 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun event(eventId: Int) {
+        if (eventId == MpvEvent.MPV_EVENT_FILE_LOADED) {
+            applySavedSubScale()
+            val wanted = resumeFallbackSec
+            resumeFallbackSec = 0
+            if (wanted > 0) {
+                val now = MPVLib.getPropertyDouble("time-pos") ?: 0.0
+                if (now < wanted - 5)
+                    MPVLib.command(arrayOf("seek", wanted.toString(), "absolute"))
+            }
+            val saved = resumeSettings
+            resumeSettings = null
+            val reset = resetChoicesOnLoad && saved == null
+            resetChoicesOnLoad = false
+            eventUiHandler.post {
+                if (reset)
+                    resetVideoChoices()
+                saved?.let { restoreVideoSettings(it) }
+                updateChips()
+            }
+        }
         if (eventId == MpvEvent.MPV_EVENT_END_FILE) {
             psc.eof()
             updateMediaSession()
@@ -2137,6 +2625,18 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     companion object {
         private const val TAG = "mpv"
+        // widest aspect ratio Android accepts for PiP is 2.39:1; wider ratio = larger window
+        private const val PIP_WIDE_ASPECT = 2.38
+        // subtitle size multiplier while in the PiP window
+        private const val PIP_SUB_BOOST = 1.8
+        // largest subtitle size used by default (mpv's own default text is small on phones)
+        private const val SUB_SCALE_DEFAULT_PERCENT = 160
+        private const val SUB_SCALE_PIP_DEFAULT_PERCENT = 400
+        private const val PIP_SUB_BOOST_ADAPTIVE = 3.0
+        // windows narrower than this fraction of the screen count as small (PiP)
+        private const val SMALL_WINDOW_FRACTION = 0.8
+        @Volatile
+        var instance: MPVActivity? = null
         // how long should controls be displayed on screen (ms)
         private const val CONTROLS_DISPLAY_TIMEOUT = 1500L
         // how long controls fade to disappear (ms)

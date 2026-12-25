@@ -112,6 +112,9 @@ internal class MPVView(context: Context, attrs: AttributeSet) : BaseMPVView(cont
     override fun postInitOptions() {
         // we need to call write-watch-later manually
         MPVLib.setOptionString("save-position-on-quit", "no")
+        // what is remembered for each video besides the position
+        MPVLib.setOptionString("watch-later-options",
+            "start,vid,aid,sid,secondary-sid,sub-delay,audio-delay,video-aspect-override,panscan,keepaspect")
     }
 
     fun onPointerEvent(event: MotionEvent): Boolean {
@@ -191,7 +194,9 @@ internal class MPVView(context: Context, attrs: AttributeSet) : BaseMPVView(cont
             Property("shuffle", MPV_FORMAT_FLAG),
             Property("hwdec-current"),
             Property("mute", MPV_FORMAT_FLAG),
-            Property("current-tracks/audio/selected")
+            Property("current-tracks/audio/selected"),
+            Property("current-tracks/sub/selected"),
+            Property("sub-text", MPV_FORMAT_STRING)
         )
 
         for ((name, format) in p)
