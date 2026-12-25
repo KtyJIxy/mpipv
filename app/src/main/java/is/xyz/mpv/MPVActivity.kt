@@ -398,7 +398,9 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     /** The video's current choices, or null while no video is loaded (for example at the end). */
     private fun readVideoSettings(): RecentVideos.VideoSettings? {
-        if (MPVLib.getPropertyDouble("duration") == null)
+        // while a video is being closed its duration may still be readable but its tracks are gone
+        if (MPVLib.getPropertyDouble("duration") == null ||
+            (MPVLib.getPropertyInt("track-list/count") ?: 0) <= 0)
             return null
         return RecentVideos.VideoSettings(
             player.aid, player.sid, player.subDelay ?: 0.0,
@@ -2476,7 +2478,6 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
         }
         if (eventId == MpvEvent.MPV_EVENT_END_FILE) {
-            saveRecentProgress()
             psc.eof()
             updateMediaSession()
         }
