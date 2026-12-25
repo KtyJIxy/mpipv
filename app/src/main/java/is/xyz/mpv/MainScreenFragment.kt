@@ -144,6 +144,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private val thumbCache = android.util.LruCache<String, android.graphics.Bitmap>(40)
 
     private fun refreshRecent() {
+        RecentVideos.prune(requireContext())
         recent = RecentVideos.load(requireContext())
         binding.recentList.adapter = object : ArrayAdapter<RecentVideos.Entry>(
             requireContext(), R.layout.recent_item, android.R.id.text1, recent

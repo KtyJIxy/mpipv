@@ -92,6 +92,35 @@ object RecentVideos {
         })
     }
 
+    /** False only when the video is known to be gone (deleted or moved); unknown counts as present. */
+    fun exists(context: Context, path: String): Boolean {
+        return try {
+            when {
+                path.startsWith("content://") -> {
+                    context.contentResolver.openFileDescriptor(Uri.parse(path), "r")?.close()
+                    true
+                }
+                path.startsWith("file://") -> File(Uri.parse(path).path ?: return true).exists()
+                path.startsWith("/") -> File(path).exists()
+                else -> true // network streams, playlists
+            }
+        } catch (e: java.io.FileNotFoundException) {
+            false
+        } catch (e: Exception) {
+            true // for example no permission any more: cannot tell
+        }
+    }
+
+    /** Drops entries whose video was deleted, with their pictures. */
+    fun prune(context: Context) {
+        val list = load(context)
+        val kept = list.filter { exists(context, it.path) }
+        if (kept.size == list.size)
+            return
+        list.filter { it !in kept }.forEach { thumbFile(context, it.path).delete() }
+        save(context, kept)
+    }
+
     fun thumbFile(context: Context, path: String): File =
         File(File(context.cacheDir, "thumbs"), Integer.toHexString(path.hashCode()) + ".jpg")
 
