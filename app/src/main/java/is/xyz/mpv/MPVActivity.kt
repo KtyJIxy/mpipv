@@ -380,7 +380,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private var lastSettingsAt = 0L
 
     /** The video's current choices, or null while no video is loaded (for example at the end). */
-    private fun readSettings(): RecentVideos.VideoSettings? {
+    private fun readVideoSettings(): RecentVideos.VideoSettings? {
         if (MPVLib.getPropertyDouble("duration") == null)
             return null
         return RecentVideos.VideoSettings(
@@ -399,7 +399,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             return
         lastSettingsAt = now
         try {
-            readSettings()?.let { lastSettings = it }
+            readVideoSettings()?.let { lastSettings = it }
         } catch (e: Exception) { }
     }
 
@@ -417,7 +417,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
         try {
             // read now if the video is still loaded, else use the copy kept while playing
-            val settings = readSettings() ?: lastSettings
+            val settings = readVideoSettings() ?: lastSettings
             RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec, settings)
         } catch (e: Exception) {
             Log.w(TAG, "could not save recent progress", e)
