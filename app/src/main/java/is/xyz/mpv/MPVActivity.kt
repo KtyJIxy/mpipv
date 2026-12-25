@@ -376,6 +376,33 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         updateChips()
     }
 
+    private var lastSettings: RecentVideos.VideoSettings? = null
+    private var lastSettingsAt = 0L
+
+    /** The video's current choices, or null while no video is loaded (for example at the end). */
+    private fun readSettings(): RecentVideos.VideoSettings? {
+        if (MPVLib.getPropertyDouble("duration") == null)
+            return null
+        return RecentVideos.VideoSettings(
+            player.aid, player.sid, player.subDelay ?: 0.0,
+            MPVLib.getPropertyDouble("audio-delay") ?: 0.0,
+            MPVLib.getPropertyDouble("panscan") ?: 0.0,
+            MPVLib.getPropertyString("keepaspect") ?: "yes",
+            MPVLib.getPropertyString("video-aspect-override") ?: "-1",
+            externalSubs.toList())
+    }
+
+    /** Keeps a recent copy of the choices, since the video may already be unloaded when we leave. */
+    private fun snapshotSettings() {
+        val now = android.os.SystemClock.elapsedRealtime()
+        if (now - lastSettingsAt < 3000)
+            return
+        lastSettingsAt = now
+        try {
+            readSettings()?.let { lastSettings = it }
+        } catch (e: Exception) { }
+    }
+
     /** Remember the position of the current video for the Recent list. */
     private fun saveRecentProgress() {
         val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return
@@ -389,16 +416,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
         }
         try {
-            // the settings are only read while the video is really loaded
-            val settings = if (MPVLib.getPropertyDouble("duration") != null)
-                RecentVideos.VideoSettings(
-                    player.aid, player.sid, player.subDelay ?: 0.0,
-                    MPVLib.getPropertyDouble("audio-delay") ?: 0.0,
-                    MPVLib.getPropertyDouble("panscan") ?: 0.0,
-                    MPVLib.getPropertyString("keepaspect") ?: "yes",
-                    MPVLib.getPropertyString("video-aspect-override") ?: "-1",
-                    externalSubs.toList())
-            else null
+            // read now if the video is still loaded, else use the copy kept while playing
+            val settings = readSettings() ?: lastSettings
             RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec, settings)
         } catch (e: Exception) {
             Log.w(TAG, "could not save recent progress", e)
@@ -2378,6 +2397,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     }
 
     override fun eventProperty(property: String, value: Long) {
+        if (property == "time-pos")
+            snapshotSettings()
         if (psc.update(property, value))
             updateMediaSession()
 
@@ -2426,6 +2447,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
         }
         if (eventId == MpvEvent.MPV_EVENT_END_FILE) {
+            saveRecentProgress()
             psc.eof()
             updateMediaSession()
         }
