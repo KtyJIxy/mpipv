@@ -36,7 +36,7 @@ cat > "$OUT/seed.xml" <<'XML'
 XML
 UID_APP=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')
 adb push "$OUT/seed.xml" /data/local/tmp/seed.xml
-adb shell "mkdir -p /data/data/$PKG/shared_prefs && cp /data/local/tmp/seed.xml /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && chown $UID_APP:$UID_APP /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && chmod 660 /data/data/$PKG/shared_prefs/${PKG}_preferences.xml"
+adb shell "mkdir -p /data/data/$PKG/shared_prefs && cp /data/local/tmp/seed.xml /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && chown $UID_APP:$UID_APP /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && chmod 660 /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && restorecon -R /data/data/$PKG/shared_prefs"
 prefs A-seeded
 open /sdcard/Movies/Sample/one.mkv; settle
 controls; shot A1-restored
