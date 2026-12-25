@@ -95,6 +95,9 @@ jobs:
             .github/showcase/sample.mkv
           ls -la .github/showcase
 
+      - name: Make a short copy for the end-of-video test
+        run: ffmpeg -loglevel error -y -i .github/showcase/sample.mkv -t 18 -c copy .github/showcase/short.mkv
+
       - name: Allow hardware acceleration for the emulator
         run: |
           echo 'KERNEL=="kvm", GROUP="kvm", MODE="0666", OPTIONS+="static_node=kvm"' | sudo tee /etc/udev/rules.d/99-kvm4all.rules
@@ -110,7 +113,7 @@ jobs:
           profile: pixel_5
           disable-animations: true
           emulator-options: -no-window -gpu swiftshader_indirect -noaudio -no-boot-anim -camera-back none
-          script: bash .github/showcase/run.sh app/build/outputs/apk/default/debug/app-default-x86_64-debug.apk > showcase-out/run.log 2>&1
+          script: bash .github/showcase/test.sh app/build/outputs/apk/default/debug/app-default-x86_64-debug.apk > showcase-out/run.log 2>&1
 
       - name: Make animated pictures
         if: always()
