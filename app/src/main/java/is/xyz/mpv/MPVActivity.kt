@@ -372,12 +372,14 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             e = RecentVideos.load(this).firstOrNull { it.path == key } ?: return 0
         }
         resumeSettings = e.settings
+        Log.i("mPiPv", "resume key=$key pos=${e.pos} settings=${e.settings}")
         e.settings?.subs?.let { externalSubs.addAll(it) }
         return if (e.pos > 5 && e.pos < e.dur - 15) e.pos else 0
     }
 
     /** Puts back the audio / subtitle track, delays and picture fit chosen last time. */
     private fun restoreVideoSettings(v: RecentVideos.VideoSettings) {
+        Log.i("mPiPv", "restoring $v")
         v.subs.forEach { MPVLib.command(arrayOf("sub-add", it, "cached")) }
         if (v.aid > 0)
             player.aid = v.aid
@@ -387,6 +389,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         MPVLib.setPropertyString("video-aspect-override", v.aspect)
         MPVLib.setPropertyDouble("panscan", v.panscan)
         MPVLib.setPropertyString("keepaspect", v.keepAspect)
+        Log.i("mPiPv", "restored: sid=${player.sid} aid=${player.aid} panscan=${MPVLib.getPropertyDouble("panscan")}")
         updateChips()
     }
 
@@ -432,6 +435,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         try {
             // read now if the video is still loaded, else use the copy kept while playing
             val settings = readVideoSettings() ?: lastSettings
+            Log.i("mPiPv", "saving key=$key pos=${psc.positionSec} dur=${psc.durationSec} settings=$settings")
             RecentVideos.updateProgress(this, key, maxOf(0, psc.positionSec), psc.durationSec, settings)
         } catch (e: Exception) {
             Log.w(TAG, "could not save recent progress", e)
