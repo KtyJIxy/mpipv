@@ -347,10 +347,24 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private val externalSubs = mutableListOf<String>()
     private var resumeSettings: RecentVideos.VideoSettings? = null
 
+    /** The Recent-list key of the video that is playing now (not always what `intent` says). */
+    private var currentKey: String? = null
+
+    private fun keyFor(i: Intent): String? = i.data?.toString() ?: i.getStringExtra("filepath")
+
     private fun findResumeFallback(): Int {
+        val key = keyFor(intent) ?: return 0
+        return prepareResume(key)
+    }
+
+    /** Makes `key` the current video and looks up where to continue and which choices to restore. */
+    private fun prepareResume(key: String): Int {
+        currentKey = key
+        externalSubs.clear()
+        lastSettings = null
+        resumeSettings = null
         if (!getDefaultSharedPreferences(this).getBoolean("save_position", true))
             return 0
-        val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return 0
         var e = RecentVideos.load(this).firstOrNull { it.path == key }
         if (e == null) {
             // opened from a file manager or another app: put it in the Recent list too
@@ -405,7 +419,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     /** Remember the position of the current video for the Recent list. */
     private fun saveRecentProgress() {
-        val key = intent.data?.toString() ?: intent.getStringExtra("filepath") ?: return
+        val key = currentKey ?: keyFor(intent) ?: return
         if (!useAudioUI && psc.positionSec > 3) {
             try {
                 val f = RecentVideos.thumbFile(this, key)
@@ -485,6 +499,17 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         val filepath = intent?.let { parsePathFromIntent(it) }
         if (filepath == null) {
             return
+        }
+
+        val replacing = !(!activityIsForeground && didResumeBackgroundPlayback) || this.newIntentReplace
+        if (replacing) {
+            // the previous video is left: keep its progress and choices under its own name
+            saveRecentProgress()
+            setIntent(intent)
+            intent?.let { keyFor(it) }?.let { key ->
+                RecentVideos.add(this, key)
+                resumeFallbackSec = prepareResume(key)
+            }
         }
 
         if (!activityIsForeground && didResumeBackgroundPlayback) {
