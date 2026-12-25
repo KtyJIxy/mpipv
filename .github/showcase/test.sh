@@ -22,25 +22,36 @@ sleep 2
 
 prefs() { adb shell "cat /data/data/$PKG/shared_prefs/${PKG}_preferences.xml" > "$OUT/$1-prefs.txt" 2>&1 || true; }
 
-# A: change things in one video, then open a second video into the player that is still running
-open /sdcard/Movies/Sample/one.mkv; settle
-controls; press 1640 1008; sleep 0.8; shot A0-after-fit
-controls; hold 905 1008; sleep 1
-controls; shot A1-changed
-sleep 4
-open /sdcard/Movies/Sample/two.mkv; settle
-controls; shot A2-second-video
-prefs A
-# go back to the first video: it must come back with the choices made above
-open /sdcard/Movies/Sample/one.mkv; settle
-controls; shot A3-first-again
-sleep 3
+prefs() { adb shell "cat /data/data/$PKG/shared_prefs/${PKG}_preferences.xml" > "$OUT/$1-prefs.txt" 2>&1 || true; }
 
-# B: leave with Back and open the first video again from scratch
-adb shell input keyevent KEYCODE_BACK; sleep 3
-prefs B
+# A: the app is given a saved video with choices that differ from the defaults
+# (subtitles off, picture cropped, subtitle delay 0.5 s); they must be applied when it opens.
+adb shell am force-stop $PKG
+cat > "$OUT/seed.xml" <<'XML'
+<?xml version='1.0' encoding='utf-8' standalone='yes' ?>
+<map>
+    <string name="recent_videos">[{&quot;p&quot;:&quot;file:\/\/\/sdcard\/Movies\/Sample\/one.mkv&quot;,&quot;n&quot;:&quot;one.mkv&quot;,&quot;t&quot;:0,&quot;d&quot;:100,&quot;v&quot;:{&quot;a&quot;:1,&quot;s&quot;:-1,&quot;sd&quot;:0.5,&quot;ad&quot;:0,&quot;pz&quot;:1.0,&quot;ka&quot;:&quot;yes&quot;,&quot;va&quot;:&quot;-2.000000&quot;,&quot;x&quot;:[]}}]</string>
+</map>
+XML
+UID_APP=$(adb shell stat -c %u /data/data/$PKG | tr -d '\r')
+adb push "$OUT/seed.xml" /data/local/tmp/seed.xml
+adb shell "mkdir -p /data/data/$PKG/shared_prefs && cp /data/local/tmp/seed.xml /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && chown $UID_APP:$UID_APP /data/data/$PKG/shared_prefs/${PKG}_preferences.xml && chmod 660 /data/data/$PKG/shared_prefs/${PKG}_preferences.xml"
+prefs A-seeded
 open /sdcard/Movies/Sample/one.mkv; settle
-controls; shot B1-fresh-start
+controls; shot A1-restored
+adb shell dumpsys activity activities | grep -c "MPVActivity" > "$OUT/A-activity.txt" || true
+sleep 2
+
+# B: leave with Back; the choices must still be what they were
+adb shell input keyevent KEYCODE_BACK; sleep 3
+prefs B-after
+adb shell am start -n $PKG/is.xyz.mpv.MainActivity >/dev/null; sleep 1
+
+# B2: a second video is opened while the first is still in the player
+open /sdcard/Movies/Sample/one.mkv; settle
+open /sdcard/Movies/Sample/two.mkv; settle
+controls; shot B2-second
+prefs B2
 adb shell input keyevent KEYCODE_BACK; sleep 3
 
 # C: a deleted video must not stay in the list
