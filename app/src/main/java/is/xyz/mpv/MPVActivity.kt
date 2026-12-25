@@ -346,6 +346,16 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     /** Subtitle files the user added to this video, remembered for next time. */
     private val externalSubs = mutableListOf<String>()
     private var resumeSettings: RecentVideos.VideoSettings? = null
+    /** Set when another video replaces the one playing: mpv keeps delays and crop between files. */
+    private var resetChoicesOnLoad = false
+
+    private fun resetVideoChoices() {
+        MPVLib.setPropertyDouble("sub-delay", 0.0)
+        MPVLib.setPropertyDouble("audio-delay", 0.0)
+        MPVLib.setPropertyDouble("panscan", 0.0)
+        MPVLib.setPropertyString("keepaspect", "yes")
+        MPVLib.setPropertyString("video-aspect-override", "-2")
+    }
 
     /** The Recent-list key of the video that is playing now (not always what `intent` says). */
     private var currentKey: String? = null
@@ -515,6 +525,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             intent?.let { keyFor(it) }?.let { key ->
                 RecentVideos.add(this, key)
                 resumeFallbackSec = prepareResume(key)
+                resetChoicesOnLoad = true
             }
         }
 
@@ -2472,7 +2483,11 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             }
             val saved = resumeSettings
             resumeSettings = null
+            val reset = resetChoicesOnLoad && saved == null
+            resetChoicesOnLoad = false
             eventUiHandler.post {
+                if (reset)
+                    resetVideoChoices()
                 saved?.let { restoreVideoSettings(it) }
                 updateChips()
             }
