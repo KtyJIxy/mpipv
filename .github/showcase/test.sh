@@ -20,29 +20,27 @@ adb push .github/showcase/sample.mkv /sdcard/Movies/Sample/one.mkv
 adb push .github/showcase/short.mkv /sdcard/Movies/Sample/two.mkv
 sleep 2
 
-# A: change picture fit and turn the subtitles off, leave with Back, open again
-open /sdcard/Movies/Sample/one.mkv; settle
-controls; press 1660 1008          # fit: Fit -> Crop
-sleep 0.5; controls; hold 905 1008 # subtitles: cycle (to off)
-sleep 1; controls; shot A1-changed
-sleep 6
-adb shell input keyevent KEYCODE_BACK; sleep 3
-adb shell dumpsys shared_prefs 2>/dev/null | head -0
-adb shell "run-as $PKG cat shared_prefs/${PKG}_preferences.xml" > "$OUT/A-prefs.txt" 2>&1 || \
-  adb shell "cat /data/data/$PKG/shared_prefs/${PKG}_preferences.xml" > "$OUT/A-prefs.txt" 2>&1 || true
-open /sdcard/Movies/Sample/one.mkv; settle
-controls; shot A2-reopened
+prefs() { adb shell "cat /data/data/$PKG/shared_prefs/${PKG}_preferences.xml" > "$OUT/$1-prefs.txt" 2>&1 || true; }
 
-# B: same on a short video that is played to the end
+# A: change things in one video, then open a second video into the player that is still running
+open /sdcard/Movies/Sample/one.mkv; settle
+controls; press 1640 1008; sleep 0.8; shot A0-after-fit
+controls; hold 905 1008; sleep 1
+controls; shot A1-changed
+sleep 4
+open /sdcard/Movies/Sample/two.mkv; settle
+controls; shot A2-second-video
+prefs A
+# go back to the first video: it must come back with the choices made above
+open /sdcard/Movies/Sample/one.mkv; settle
+controls; shot A3-first-again
+sleep 3
+
+# B: leave with Back and open the first video again from scratch
 adb shell input keyevent KEYCODE_BACK; sleep 3
-open /sdcard/Movies/Sample/two.mkv; settle
-controls; press 1660 1008
-sleep 0.5; controls; hold 905 1008
-sleep 1; controls; shot B1-changed
-sleep 25                           # the short video ends and the player closes
-adb shell "cat /data/data/$PKG/shared_prefs/${PKG}_preferences.xml" > "$OUT/B-prefs.txt" 2>&1 || true
-open /sdcard/Movies/Sample/two.mkv; settle
-controls; shot B2-reopened
+prefs B
+open /sdcard/Movies/Sample/one.mkv; settle
+controls; shot B1-fresh-start
 adb shell input keyevent KEYCODE_BACK; sleep 3
 
 # C: a deleted video must not stay in the list
