@@ -28,6 +28,8 @@ fi
 opts=(
 	# prevent linking with -lpthread, which does not exist on Android
 	'THREADING=bionic'
+	# libmpv.so links this statically, so it must be position independent (32-bit ARM insists)
+	'CFLAGS=-O2 -fPIC'
 )
 make "${opts[@]}" -j$cores no_test
 make "${opts[@]}" DESTDIR="$prefix_dir" install
