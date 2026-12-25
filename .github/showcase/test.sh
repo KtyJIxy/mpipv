@@ -14,6 +14,7 @@ controls() { press 1170 540; sleep 0.7; }
 adb wait-for-device; adb root >/dev/null 2>&1 || true; adb wait-for-device
 adb shell settings put system accelerometer_rotation 0
 adb shell settings put system user_rotation 1
+adb shell settings put secure immersive_mode_confirmations confirmed
 adb install -r -g "$APK"
 adb shell mkdir -p /sdcard/Movies/Sample
 adb push .github/showcase/sample.mkv /sdcard/Movies/Sample/one.mkv
@@ -61,4 +62,4 @@ adb shell settings put system user_rotation 0
 sleep 2
 adb shell am start -n $PKG/is.xyz.mpv.MainActivity >/dev/null; sleep 5
 shot C-start-screen
-adb logcat -d -t 500 > "$OUT/logcat.txt" || true
+adb logcat -d -s mPiPv:V > "$OUT/logcat.txt" || true
