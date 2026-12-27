@@ -383,6 +383,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
 
     /** The picture fit chosen last is used for videos that have no choice of their own. */
     private fun saveDefaultFit() {
+        Log.i("mPiPv", "default fit: panscan=${MPVLib.getPropertyDouble("panscan")} " +
+            "keepaspect=${MPVLib.getPropertyString("keepaspect")}")
         getDefaultSharedPreferences(this).edit()
             .putFloat("default_panscan", (MPVLib.getPropertyDouble("panscan") ?: 0.0).toFloat())
             .putString("default_keepaspect", MPVLib.getPropertyString("keepaspect") ?: "yes")
