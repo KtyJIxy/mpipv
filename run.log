@@ -1,0 +1,6 @@
+Performing Streamed Install
+Success
+.github/showcase/sample.mkv: 1 file pushed, 0 skipped. 184.1 MB/s (9509486 bytes in 0.049s)
+.github/showcase/short.mkv: 1 file pushed, 0 skipped. 2708.4 MB/s (1629432 bytes in 0.001s)
+Broadcasting: Intent { act=android.intent.action.MEDIA_SCANNER_SCAN_FILE dat=file:///sdcard/Movies/Sample/one.mkv flg=0x400000 }
+Broadcast completed: result=0

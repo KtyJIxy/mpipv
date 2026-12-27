@@ -1,0 +1,20 @@
+--------- beginning of main
+--------- beginning of system
+12-27 00:37:40.030  4623  4623 I mPiPv   : resume key=content://media/external/file/33 pos=0 settings=null
+12-27 00:37:40.914  4623  4674 E mpv     : mpv_get_property(metadata/by-key/Artist) format 1 returned error property not found
+12-27 00:37:40.914  4623  4674 E mpv     : mpv_get_property(metadata/by-key/Album) format 1 returned error property not found
+12-27 00:38:00.654  4623  4623 I mPiPv   : default fit: panscan=1.0 keepaspect=yes
+12-27 00:38:11.322  4623  4623 I mPiPv   : saving key=content://media/external/file/33 pos=24 dur=100 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:11.513  4623  4623 I mPiPv   : saving key=content://media/external/file/33 pos=24 dur=100 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:11.552  4623  4674 I mPiPv   : saving key=content://media/external/file/33 pos=0 dur=0 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:21.604  4889  4889 I mPiPv   : resume key=content://media/external/file/33 pos=24 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:21.972  4889  4889 I mPiPv   : restoring VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:21.974  4889  4962 E mpv     : mpv_get_property(metadata/by-key/Artist) format 1 returned error property not found
+12-27 00:38:21.974  4889  4962 E mpv     : mpv_get_property(metadata/by-key/Album) format 1 returned error property not found
+12-27 00:38:21.975  4889  4889 I mPiPv   : restored: sid=1 aid=1 panscan=1.0
+12-27 00:38:32.669  4889  4889 I mPiPv   : saving key=content://media/external/file/33 pos=34 dur=100 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:32.766  4889  4889 I mPiPv   : saving key=content://media/external/file/33 pos=34 dur=100 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:32.801  4889  4962 I mPiPv   : saving key=content://media/external/file/33 pos=0 dur=0 settings=VideoSettings(aid=1, sid=1, subDelay=0.0, audioDelay=0.0, panscan=1.0, keepAspect=yes, aspect=-1.000000, subs=[])
+12-27 00:38:36.029  5013  5013 I mPiPv   : resume key=file:///sdcard/Movies/Sample/two.mkv pos=0 settings=null
+12-27 00:38:36.592  5013  5048 E mpv     : mpv_get_property(metadata/by-key/Artist) format 1 returned error property not found
+12-27 00:38:36.592  5013  5048 E mpv     : mpv_get_property(metadata/by-key/Album) format 1 returned error property not found
