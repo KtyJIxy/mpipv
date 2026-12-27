@@ -24,7 +24,9 @@ object RecentVideos {
 
     data class Entry(
         val path: String, val name: String, val pos: Int = 0, val dur: Int = 0,
-        val settings: VideoSettings? = null
+        val settings: VideoSettings? = null,
+        /** Real file behind a content:// address; that address may stop working, the file does not. */
+        val file: String? = null
     )
 
     fun load(context: Context): List<Entry> {
@@ -43,7 +45,8 @@ object RecentVideos {
                             v.optString("ka", "yes"), v.optString("va", "-1"),
                             v.optJSONArray("x")?.let { a -> (0 until a.length()).map { i -> a.getString(i) } } ?: emptyList()
                         )
-                    }
+                    },
+                    o.optString("f", "").ifEmpty { null }
                 )
             }
         } catch (e: Exception) {
@@ -56,6 +59,7 @@ object RecentVideos {
         for (e in list)
         {
             val o = JSONObject().put("p", e.path).put("n", e.name).put("t", e.pos).put("d", e.dur)
+            e.file?.let { o.put("f", it) }
             e.settings?.let { v ->
                 o.put("v", JSONObject().put("a", v.aid).put("s", v.sid).put("sd", v.subDelay)
                     .put("ad", v.audioDelay).put("pz", v.panscan).put("ka", v.keepAspect).put("va", v.aspect)
@@ -92,6 +96,10 @@ object RecentVideos {
         })
     }
 
+    fun setFile(context: Context, path: String, file: String) {
+        save(context, load(context).map { if (it.path == path) it.copy(file = file) else it })
+    }
+
     /** False only when the video is known to be gone (deleted or moved); unknown counts as present. */
     fun exists(context: Context, path: String): Boolean {
         return try {
@@ -114,12 +122,25 @@ object RecentVideos {
     /** Drops entries whose video was deleted, with their pictures. */
     fun prune(context: Context) {
         val list = load(context)
-        val kept = list.filter { exists(context, it.path) }
+        // a file's absence only means something if we are allowed to look at it
+        val kept = list.filter {
+            val file = it.file
+            if (file != null && canReadStorage(context)) File(file).exists()
+            else exists(context, it.path)
+        }
         if (kept.size == list.size)
             return
         list.filter { it !in kept }.forEach { thumbFile(context, it.path).delete() }
         save(context, kept)
     }
+
+    val storagePermission: String =
+        if (android.os.Build.VERSION.SDK_INT >= 33) "android.permission.READ_MEDIA_VIDEO"
+        else "android.permission.READ_EXTERNAL_STORAGE"
+
+    fun canReadStorage(context: Context) =
+        androidx.core.content.ContextCompat.checkSelfPermission(context, storagePermission) ==
+            android.content.pm.PackageManager.PERMISSION_GRANTED
 
     fun thumbFile(context: Context, path: String): File =
         File(File(context.cacheDir, "thumbs"), Integer.toHexString(path.hashCode()) + ".jpg")
