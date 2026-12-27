@@ -29,6 +29,7 @@
     <string name="sub_size_reset">Reset</string>
     <string name="sub_add_file">Add file</string>
     <string name="sub_size_pip">PiP subtitle size</string>
+    <string name="recent_cannot_open">Can\'t reopen this from here. Open it from your file manager once.</string>
     <string name="recent_title">Recent</string>
     <string name="recent_remove">Remove from recent</string>
     <string name="label_share_intent">Play in mpv</string>

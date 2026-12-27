@@ -13,15 +13,18 @@ import android.preference.PreferenceManager
 import android.util.Log
 import android.view.View
 import android.widget.ArrayAdapter
+import android.widget.Toast
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AlertDialog
 import androidx.core.view.isVisible
 import androidx.fragment.app.Fragment
+import java.io.File
 
 class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
     private lateinit var binding: FragmentMainScreenBinding
 
+    private lateinit var permissionRequest: ActivityResultLauncher<String>
     private lateinit var documentTreeOpener: ActivityResultLauncher<Uri?>
     private lateinit var filePickerLauncher: ActivityResultLauncher<Intent>
     private lateinit var playerLauncher: ActivityResultLauncher<Intent>
@@ -37,6 +40,10 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         super.onCreate(savedInstanceState)
         firstRun = savedInstanceState == null
 
+        permissionRequest = registerForActivityResult(ActivityResultContracts.RequestPermission()) {
+            waitingForPermission?.let { e -> openRecent(e, false) }
+            waitingForPermission = null
+        }
         documentTreeOpener = registerForActivityResult(ActivityResultContracts.OpenDocumentTree()) {
             it?.let { root ->
                 requireContext().contentResolver.takePersistableUriPermission(
@@ -122,7 +129,7 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
         }
 
         binding.recentList.setOnItemClickListener { _, _, pos, _ ->
-            recent.getOrNull(pos)?.let { playFile(it.path) }
+            recent.getOrNull(pos)?.let { openRecent(it) }
         }
         binding.recentList.setOnItemLongClickListener { _, _, pos, _ ->
             val entry = recent.getOrNull(pos) ?: return@setOnItemLongClickListener true
@@ -272,6 +279,42 @@ class MainScreenFragment : Fragment(R.layout.fragment_main_screen) {
             "url" -> binding.urlBtn.callOnClick()
             "file" -> binding.filepickerBtn.callOnClick()
         }
+    }
+
+    private var waitingForPermission: RecentVideos.Entry? = null
+
+    private fun openRecent(e: RecentVideos.Entry, mayAsk: Boolean = true) {
+        val context = requireContext()
+        if (!e.path.startsWith("content://")) {
+            playFile(e.path)
+            return
+        }
+        val file = e.file
+        if (file != null) {
+            if (!RecentVideos.canReadStorage(context) && mayAsk) {
+                waitingForPermission = e
+                permissionRequest.launch(RecentVideos.storagePermission)
+                return
+            }
+            if (File(file).canRead()) {
+                RecentVideos.add(context, e.path)
+                val i = Intent(context, MPVActivity::class.java)
+                i.putExtra("filepath", file)
+                i.putExtra("recent_key", e.path)
+                playerLauncher.launch(i)
+                return
+            }
+        }
+        // the address given by the other app may still work
+        val usable = try {
+            context.contentResolver.openFileDescriptor(Uri.parse(e.path), "r")?.use { true } ?: false
+        } catch (ex: Exception) {
+            false
+        }
+        if (usable)
+            playFile(e.path)
+        else
+            Toast.makeText(context, R.string.recent_cannot_open, Toast.LENGTH_LONG).show()
     }
 
     private fun playFile(filepath: String) {

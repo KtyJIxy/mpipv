@@ -315,6 +315,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         }
 
         resumeFallbackSec = findResumeFallback()
+        rememberRealFile(intent)
         player.addObserver(this)
         player.initialize(filesDir.path, cacheDir.path)
         player.playFile(filepath)
@@ -352,15 +353,49 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
     private fun resetVideoChoices() {
         MPVLib.setPropertyDouble("sub-delay", 0.0)
         MPVLib.setPropertyDouble("audio-delay", 0.0)
-        MPVLib.setPropertyDouble("panscan", 0.0)
-        MPVLib.setPropertyString("keepaspect", "yes")
-        MPVLib.setPropertyString("video-aspect-override", "-2")
+        applyDefaultFit()
     }
 
     /** The Recent-list key of the video that is playing now (not always what `intent` says). */
     private var currentKey: String? = null
 
-    private fun keyFor(i: Intent): String? = i.data?.toString() ?: i.getStringExtra("filepath")
+    private fun keyFor(i: Intent): String? =
+        i.getStringExtra("recent_key") ?: i.data?.toString() ?: i.getStringExtra("filepath")
+
+    /** Notes which file a content:// address stands for, so the Recent list can open it later. */
+    private fun rememberRealFile(i: Intent) {
+        val uri = i.data ?: return
+        val key = keyFor(i) ?: return
+        if (uri.scheme != "content")
+            return
+        val file = try {
+            contentResolver.openFileDescriptor(uri, "r")?.use {
+                java.io.File("/proc/self/fd/${it.fd}").canonicalPath
+            }
+        } catch (e: Exception) {
+            null
+        } ?: return
+        if (!file.startsWith("/storage/") && !file.startsWith("/mnt/media_rw/"))
+            return
+        RecentVideos.add(this, key)
+        RecentVideos.setFile(this, key, file.replaceFirst("/mnt/media_rw/", "/storage/"))
+    }
+
+    /** The picture fit chosen last is used for videos that have no choice of their own. */
+    private fun saveDefaultFit() {
+        getDefaultSharedPreferences(this).edit()
+            .putFloat("default_panscan", (MPVLib.getPropertyDouble("panscan") ?: 0.0).toFloat())
+            .putString("default_keepaspect", MPVLib.getPropertyString("keepaspect") ?: "yes")
+            .putString("default_aspect", MPVLib.getPropertyString("video-aspect-override") ?: "-2")
+            .apply()
+    }
+
+    private fun applyDefaultFit() {
+        val prefs = getDefaultSharedPreferences(this)
+        MPVLib.setPropertyString("video-aspect-override", prefs.getString("default_aspect", "-2")!!)
+        MPVLib.setPropertyDouble("panscan", prefs.getFloat("default_panscan", 0f).toDouble())
+        MPVLib.setPropertyString("keepaspect", prefs.getString("default_keepaspect", "yes")!!)
+    }
 
     private fun findResumeFallback(): Int {
         val key = keyFor(intent) ?: return 0
@@ -526,6 +561,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                 RecentVideos.add(this, key)
                 resumeFallbackSec = prepareResume(key)
                 resetChoicesOnLoad = true
+                intent?.let { rememberRealFile(it) }
             }
         }
 
@@ -1703,6 +1739,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
         MPVLib.setPropertyString("video-aspect-override", "-1")
         MPVLib.setPropertyDouble("panscan", if (fitMode == 1) 1.0 else 0.0)
         MPVLib.setPropertyString("keepaspect", if (fitMode == 2) "no" else "yes")
+        saveDefaultFit()
         updateChips()
     }
 
@@ -2172,6 +2209,7 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                             arrayOf("16:9", "16:10", "4:3", "2.35")[item - 3])
                     }
                 }
+                saveDefaultFit()
                 updateChips()
                 dialog.dismiss()
             }
@@ -2484,10 +2522,13 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
             val saved = resumeSettings
             resumeSettings = null
             val reset = resetChoicesOnLoad && saved == null
+            val fresh = saved == null
             resetChoicesOnLoad = false
             eventUiHandler.post {
                 if (reset)
                     resetVideoChoices()
+                else if (fresh)
+                    applyDefaultFit()
                 saved?.let { restoreVideoSettings(it) }
                 updateChips()
             }
