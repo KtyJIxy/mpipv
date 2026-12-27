@@ -26,7 +26,9 @@ echo "id=$ID" >> "$OUT/media.txt"
 
 # open through a content address, choose Crop, leave
 adb shell am start -W -a android.intent.action.VIEW -d "content://media/external/file/$ID" -t video/x-matroska --grant-read-uri-permission -n $PKG/is.xyz.mpv.MPVActivity >/dev/null
-settle; sleep 4; press 1170 540; sleep 1.2; press 1660 1008; sleep 0.3; shot A1-fit-chosen
+settle; sleep 4; press 1170 540; sleep 1.0; adb shell input swipe 1660 1008 1660 1008 900; sleep 2; shot A0-fit-list
+P=$(python3 $H "Crop") && press $P || echo "list not found" >> "$OUT/media.txt"
+sleep 1; press 1170 540; sleep 0.5; shot A1-fit-chosen
 sleep 6; adb shell input keyevent KEYCODE_BACK; sleep 3
 prefs A
 # start it again from the Recent list
