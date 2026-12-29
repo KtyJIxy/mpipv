@@ -1963,6 +1963,8 @@ class MPVActivity : AppCompatActivity(), MPVLib.EventObserver, TouchGesturesObse
                                 MPVLib.setPropertyString("video-aspect-override", ratios[item])
                                 MPVLib.setPropertyDouble("panscan", 0.0)
                             }
+                            saveDefaultFit()
+                            updateChips()
                             dialog.dismiss()
                         }
                         setOnDismissListener { restoreState() }
